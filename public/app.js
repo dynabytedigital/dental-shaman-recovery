@@ -50,6 +50,25 @@ async function authFetch(url, options = {}) {
 
 // Check Authentication Status on Startup
 async function checkAuth() {
+  try {
+    const urlParams = new URLSearchParams(window.location.search);
+    const qToken = urlParams.get('token');
+    const qKey = urlParams.get('access_key') || urlParams.get('key');
+    if (qToken) {
+      localStorage.setItem('shaman_auth_token', qToken);
+    } else if (qKey) {
+      const res = await fetch('/api/auth/access', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ accessKey: qKey })
+      });
+      const data = await res.json();
+      if (data.success && data.token) {
+        localStorage.setItem('shaman_auth_token', data.token);
+      }
+    }
+  } catch (e) {}
+
   const token = localStorage.getItem('shaman_auth_token');
   if (!token) {
     showAuthScreen();
@@ -97,6 +116,14 @@ function showMainApp() {
   loadSettings();
   loadLogs();
   loadTemplateEditor(1);
+
+  try {
+    const urlParams = new URLSearchParams(window.location.search);
+    const qTab = urlParams.get('tab');
+    if (qTab) {
+      setTimeout(() => switchTab(qTab), 250);
+    }
+  } catch (e) {}
 }
 
 // Master Key Access Handler
