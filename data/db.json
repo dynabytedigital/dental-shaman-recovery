@@ -73,6 +73,32 @@
   },
   "emailLogs": [
     {
+      "id": "log_1795298635246_24kt8",
+      "sentAt": "2026-11-21T22:03:55.246Z",
+      "checkoutId": 48854468657481,
+      "customerEmail": "marketersabbir001@gmail.com",
+      "customerName": "Sabbir Ads",
+      "templateId": 1,
+      "templateName": "Stage 1: Cart Saved Check-in",
+      "subject": "Did something go wrong with your order, Sabbir?",
+      "status": "sent",
+      "mode": "sequence",
+      "messageId": "01a20023-2daf-7147-90f3-41e1d5f2dbf8"
+    },
+    {
+      "id": "log_1795298633684_eaatg",
+      "sentAt": "2026-11-21T22:03:53.684Z",
+      "checkoutId": 48715292016969,
+      "customerEmail": "nasratulnayem01@gmail.com",
+      "customerName": "Valued Customer",
+      "templateId": 1,
+      "templateName": "Stage 1: Cart Saved Check-in",
+      "subject": "Did something go wrong with your order, Valued Customer?",
+      "status": "sent",
+      "mode": "sequence",
+      "messageId": "01a20023-2795-713b-bce1-423318466282"
+    },
+    {
       "id": "log_1795298629128_0krax",
       "sentAt": "2026-11-21T22:03:49.128Z",
       "checkoutId": 48715292016969,
