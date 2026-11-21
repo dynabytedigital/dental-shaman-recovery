@@ -73,6 +73,32 @@
   },
   "emailLogs": [
     {
+      "id": "log_1795298647511_wlh3p",
+      "sentAt": "2026-11-21T22:04:07.511Z",
+      "checkoutId": 48832404816201,
+      "customerEmail": "tichc98@gmail.com",
+      "customerName": "Richard Chambers",
+      "templateId": 1,
+      "templateName": "Stage 1: Cart Saved Check-in",
+      "subject": "Did something go wrong with your order, Richard?",
+      "status": "sent",
+      "mode": "sequence",
+      "messageId": "01a20023-5d96-7bde-b6ef-a667222fb277"
+    },
+    {
+      "id": "log_1795298645925_xwmo0",
+      "sentAt": "2026-11-21T22:04:05.925Z",
+      "checkoutId": 48842276569417,
+      "customerEmail": "dr.donna4health@gmail.com",
+      "customerName": "Donna Caplan",
+      "templateId": 1,
+      "templateName": "Stage 1: Cart Saved Check-in",
+      "subject": "Did something go wrong with your order, Donna?",
+      "status": "sent",
+      "mode": "sequence",
+      "messageId": "01a20023-5762-7dfe-a867-3bde404bb41c"
+    },
+    {
       "id": "log_1795298641374_409ri",
       "sentAt": "2026-11-21T22:04:01.374Z",
       "checkoutId": 48842276569417,
