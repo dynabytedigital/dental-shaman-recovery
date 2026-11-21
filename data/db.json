@@ -73,6 +73,32 @@
   },
   "emailLogs": [
     {
+      "id": "log_1795298641374_409ri",
+      "sentAt": "2026-11-21T22:04:01.374Z",
+      "checkoutId": 48842276569417,
+      "customerEmail": "dr.donna4health@gmail.com",
+      "customerName": "Donna Caplan",
+      "templateId": 1,
+      "templateName": "Stage 1: Cart Saved Check-in",
+      "subject": "Did something go wrong with your order, Donna?",
+      "status": "sent",
+      "mode": "sequence",
+      "messageId": "01a20023-459d-7ae6-b47f-0fba7279ee30"
+    },
+    {
+      "id": "log_1795298639803_0u3ao",
+      "sentAt": "2026-11-21T22:03:59.803Z",
+      "checkoutId": 48854468657481,
+      "customerEmail": "marketersabbir001@gmail.com",
+      "customerName": "Sabbir Ads",
+      "templateId": 1,
+      "templateName": "Stage 1: Cart Saved Check-in",
+      "subject": "Did something go wrong with your order, Sabbir?",
+      "status": "sent",
+      "mode": "sequence",
+      "messageId": "01a20023-3f7b-7be4-aae6-ae3f5b206fb0"
+    },
+    {
       "id": "log_1795298635246_24kt8",
       "sentAt": "2026-11-21T22:03:55.246Z",
       "checkoutId": 48854468657481,
