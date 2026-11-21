@@ -73,6 +73,19 @@
   },
   "emailLogs": [
     {
+      "id": "log_1795299233423_1uhyy",
+      "sentAt": "2026-11-21T22:13:53.423Z",
+      "checkoutId": 48776855028041,
+      "customerEmail": "beachpalms1@gmail.com",
+      "customerName": "Marie-Louise Leuenberger",
+      "templateId": 1,
+      "templateName": "Stage 1: Cart Saved Check-in",
+      "subject": "Did something go wrong with your order, Marie-Louise?",
+      "status": "failed",
+      "mode": "sequence",
+      "error": "You have reached your daily email sending quota."
+    },
+    {
       "id": "log_1795299227303_p48s6",
       "sentAt": "2026-11-21T22:13:47.303Z",
       "checkoutId": 48800068010313,
