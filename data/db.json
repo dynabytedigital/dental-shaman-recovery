@@ -73,6 +73,32 @@
   },
   "emailLogs": [
     {
+      "id": "log_1795262681397_3h03w",
+      "sentAt": "2026-11-21T12:04:41.397Z",
+      "checkoutId": 49040707354953,
+      "customerEmail": "info@thedentalshaman.com",
+      "customerName": "Marc Shaman",
+      "templateId": 5,
+      "templateName": "Stage 5: Final Notice & Cart Expiration",
+      "subject": "Final Notice: We are releasing your reserved cart soon",
+      "status": "sent",
+      "mode": "auto",
+      "messageId": "01a1fdfe-90fe-773b-a71f-b2247b49f986"
+    },
+    {
+      "id": "log_1795262680618_3qn43",
+      "sentAt": "2026-11-21T12:04:40.618Z",
+      "checkoutId": "test_checkout_1795262674491",
+      "customerEmail": "devnayem30@gmail.com",
+      "customerName": "Test Recipient",
+      "templateId": 5,
+      "templateName": "Stage 5: Final Notice & Cart Expiration",
+      "subject": "[Test Stage 5] Final Notice: We are releasing your reserved cart soon",
+      "status": "sent",
+      "mode": "manual",
+      "messageId": "01a1fdfe-8df1-7633-81e4-e3ee9556d2f1"
+    },
+    {
       "id": "log_1795262675294_vw47x",
       "sentAt": "2026-11-21T12:04:35.294Z",
       "checkoutId": 49050519732553,
