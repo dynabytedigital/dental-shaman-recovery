@@ -73,6 +73,32 @@
   },
   "emailLogs": [
     {
+      "id": "log_1795298623011_whhq1",
+      "sentAt": "2026-11-21T22:03:43.011Z",
+      "checkoutId": 48856916066633,
+      "customerEmail": "kirenayembhai@gmail.com",
+      "customerName": "Valued Customer",
+      "templateId": 1,
+      "templateName": "Stage 1: Cart Saved Check-in",
+      "subject": "Did something go wrong with your order, Valued Customer?",
+      "status": "sent",
+      "mode": "sequence",
+      "messageId": "01a20022-fdeb-7346-9344-e98db7d076e8"
+    },
+    {
+      "id": "log_1795298621431_n3v0w",
+      "sentAt": "2026-11-21T22:03:41.431Z",
+      "checkoutId": 48868876091721,
+      "customerEmail": "froggs@hotmail.co.uk",
+      "customerName": "Sarah Brownlee",
+      "templateId": 1,
+      "templateName": "Stage 1: Cart Saved Check-in",
+      "subject": "Did something go wrong with your order, Sarah?",
+      "status": "sent",
+      "mode": "sequence",
+      "messageId": "01a20022-f7a5-707b-9ed1-8d02087a91fd"
+    },
+    {
       "id": "log_1795298616894_iimql",
       "sentAt": "2026-11-21T22:03:36.894Z",
       "checkoutId": 48868876091721,
