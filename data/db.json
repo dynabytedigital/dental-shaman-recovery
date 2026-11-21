@@ -73,6 +73,19 @@
   },
   "emailLogs": [
     {
+      "id": "log_1795299221193_gktb3",
+      "sentAt": "2026-11-21T22:13:41.193Z",
+      "checkoutId": 48771424715081,
+      "customerEmail": "zenshahzad@gmail.com",
+      "customerName": "Z KHAN",
+      "templateId": 1,
+      "templateName": "Stage 1: Cart Saved Check-in",
+      "subject": "Did something go wrong with your order, Z?",
+      "status": "failed",
+      "mode": "sequence",
+      "error": "You have reached your daily email sending quota."
+    },
+    {
       "id": "log_1795299215232_vrzoh",
       "sentAt": "2026-11-21T22:13:35.232Z",
       "checkoutId": "test_checkout_1795299209130",
