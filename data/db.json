@@ -73,6 +73,19 @@
   },
   "emailLogs": [
     {
+      "id": "log_1795298586235_wdfky",
+      "sentAt": "2026-11-21T22:03:06.235Z",
+      "checkoutId": 48955838726473,
+      "customerEmail": "Info@nadjafranz.com",
+      "customerName": "Nadja Franz",
+      "templateId": 1,
+      "templateName": "Stage 1: Cart Saved Check-in",
+      "subject": "Did something go wrong with your order, Nadja?",
+      "status": "sent",
+      "mode": "sequence",
+      "messageId": "01a20022-6e31-7a99-9f26-59b48f0436e0"
+    },
+    {
       "id": "log_1795298580072_qvcat",
       "sentAt": "2026-11-21T22:03:00.072Z",
       "checkoutId": 48979046400329,
