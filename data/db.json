@@ -73,6 +73,32 @@
   },
   "emailLogs": [
     {
+      "id": "log_1795299288460_29r6n",
+      "sentAt": "2026-11-21T22:14:48.460Z",
+      "checkoutId": 48676220535113,
+      "customerEmail": "marketersabbir001@gmail.com",
+      "customerName": "Sabbir Ads",
+      "templateId": 1,
+      "templateName": "Stage 1: Cart Saved Check-in",
+      "subject": "Did something go wrong with your order, Sabbir?",
+      "status": "failed",
+      "mode": "sequence",
+      "error": "You have reached your daily email sending quota."
+    },
+    {
+      "id": "log_1795299287145_e10je",
+      "sentAt": "2026-11-21T22:14:47.145Z",
+      "checkoutId": 48800068010313,
+      "customerEmail": "lorieannt@gmail.com",
+      "customerName": "Lorie TURNER",
+      "templateId": 1,
+      "templateName": "Stage 1: Cart Saved Check-in",
+      "subject": "Did something go wrong with your order, Lorie?",
+      "status": "failed",
+      "mode": "sequence",
+      "error": "You have reached your daily email sending quota."
+    },
+    {
       "id": "log_1795299282352_pfbm9",
       "sentAt": "2026-11-21T22:14:42.352Z",
       "checkoutId": 48725803794761,
