@@ -73,6 +73,19 @@
   },
   "emailLogs": [
     {
+      "id": "log_1795262705990_ne5kp",
+      "sentAt": "2026-11-21T12:05:05.990Z",
+      "checkoutId": 48955838726473,
+      "customerEmail": "Info@nadjafranz.com",
+      "customerName": "Nadja Franz",
+      "templateId": 5,
+      "templateName": "Stage 5: Final Notice & Cart Expiration",
+      "subject": "Final Notice: We are releasing your reserved cart soon",
+      "status": "sent",
+      "mode": "auto",
+      "messageId": "01a1fdfe-f110-7c06-8d5c-ffb0b3738e92"
+    },
+    {
       "id": "log_1795262699862_6onn2",
       "sentAt": "2026-11-21T12:04:59.862Z",
       "checkoutId": 48979046400329,
