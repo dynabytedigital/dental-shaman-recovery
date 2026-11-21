@@ -73,6 +73,19 @@
   },
   "emailLogs": [
     {
+      "id": "log_1795293744195_de4zb",
+      "sentAt": "2026-11-21T20:42:24.195Z",
+      "checkoutId": "chk_test_1795293738003",
+      "customerEmail": "devnayem30@gmail.com",
+      "customerName": "Dr. Marc Tester",
+      "templateId": 1,
+      "templateName": "Stage 1: Cart Saved Check-in",
+      "subject": "[Test Checkout Flow] Did something go wrong with your order, Dr. Marc?",
+      "status": "sent",
+      "mode": "sequence",
+      "messageId": "01a1ffd8-8c05-7e03-819d-2318c015d952"
+    },
+    {
       "id": "log_1795293602361_1re21",
       "sentAt": "2026-11-21T20:40:02.361Z",
       "checkoutId": 49185004061001,
