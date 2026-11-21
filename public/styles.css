@@ -554,12 +554,12 @@ body::before {
   background-color: #fdfafd;
 }
 
-.col-customer { width: 24%; min-width: 220px; }
-.col-items { width: 28%; min-width: 250px; max-width: 310px; }
+.col-customer { width: 22%; min-width: 210px; }
+.col-items { width: 26%; min-width: 240px; }
 .col-value { width: 11%; min-width: 105px; white-space: nowrap; }
-.col-stage { width: 13%; min-width: 130px; white-space: nowrap; }
-.col-status { width: 12%; min-width: 135px; white-space: nowrap; }
-.col-action { width: 12%; min-width: 215px; white-space: nowrap; text-align: right; }
+.col-stage { width: 12%; min-width: 125px; white-space: nowrap; }
+.col-status { width: 13%; min-width: 135px; white-space: nowrap; }
+.col-action { width: 16%; min-width: 185px; white-space: nowrap; text-align: right; }
 
 /* Customer Cell with Initials Avatar */
 .customer-cell {
@@ -787,6 +787,13 @@ body::before {
   border: 1px solid var(--color-warning-border);
 }
 .status-pill.pending .dot { background: #f79009; }
+
+.status-pill.failed {
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+.status-pill.failed .dot { background: #ef4444; }
 
 .stage-pill {
   display: inline-flex;
@@ -1766,32 +1773,55 @@ body::before {
 
 
 /* ========================================================
-   POLARIS STICKY ACTIONS & RETENTION FLOW ALIGNMENT
+   POLARIS CLEAN RESPONSIVE TABLES & RETENTION FLOW ALIGNMENT
    ======================================================== */
-.checkouts-pro-table thead th.col-action,
-.Polaris-DataTable thead th:last-child {
-  position: sticky !important;
-  right: 0 !important;
-  background: #f7f8f9 !important;
-  z-index: 3 !important;
-  box-shadow: -4px 0 8px -2px rgba(0, 0, 0, 0.08) !important;
-  text-align: right !important;
+.table-responsive-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
 }
 
-.checkouts-pro-table tbody td.col-action,
-.Polaris-DataTable tbody td:last-child {
-  position: sticky !important;
-  right: 0 !important;
-  background: #ffffff !important;
-  z-index: 2 !important;
-  box-shadow: -4px 0 8px -2px rgba(0, 0, 0, 0.08) !important;
-  text-align: right !important;
+/* Checkouts Table - Static Natural Flow, Never Overlaps */
+.checkouts-pro-table {
+  width: 100%;
+  min-width: 1040px;
+  border-collapse: separate;
+  border-spacing: 0;
 }
 
-.checkouts-pro-table tbody tr:hover td.col-action,
-.Polaris-DataTable tbody tr:hover td:last-child {
-  background: #f8fafc !important;
+.checkouts-pro-table th,
+.checkouts-pro-table td {
+  position: static !important;
 }
+
+.checkouts-pro-table .col-customer { width: 22%; min-width: 210px; }
+.checkouts-pro-table .col-items    { width: 26%; min-width: 240px; }
+.checkouts-pro-table .col-value    { width: 11%; min-width: 105px; white-space: nowrap; }
+.checkouts-pro-table .col-stage    { width: 12%; min-width: 125px; white-space: nowrap; }
+.checkouts-pro-table .col-status   { width: 13%; min-width: 135px; white-space: nowrap; }
+.checkouts-pro-table .col-action   { width: 16%; min-width: 185px; white-space: nowrap; text-align: right; }
+
+/* Activity Log Table - Clear Clean Columns, Zero Overlap */
+.activity-logs-table {
+  width: 100%;
+  min-width: 1040px;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.activity-logs-table th,
+.activity-logs-table td {
+  position: static !important;
+}
+
+.activity-logs-table .col-log-time      { width: 14%; min-width: 145px; white-space: nowrap; }
+.activity-logs-table .col-log-recipient { width: 21%; min-width: 195px; }
+.activity-logs-table .col-log-stage     { width: 10%; min-width: 100px; white-space: nowrap; }
+.activity-logs-table .col-log-subject   { width: 25%; min-width: 230px; }
+.activity-logs-table .col-log-mode      { width: 10%; min-width: 95px;  white-space: nowrap; }
+.activity-logs-table .col-log-status    { width: 10%; min-width: 115px; white-space: nowrap; }
+.activity-logs-table .col-log-action    { width: 10%; min-width: 135px; white-space: nowrap; text-align: right; }
 
 .uk-clock-badge {
   display: inline-flex;

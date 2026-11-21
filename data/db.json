@@ -73,448 +73,6 @@
   },
   "emailLogs": [
     {
-      "id": "log_1795299319027_ptjxu",
-      "sentAt": "2026-11-21T22:15:19.027Z",
-      "checkoutId": 48638447681865,
-      "customerEmail": "jeantgo@gmail.com",
-      "customerName": "Jean Goldie",
-      "templateId": 1,
-      "templateName": "Stage 1: Cart Saved Check-in",
-      "subject": "Did something go wrong with your order, Jean?",
-      "status": "failed",
-      "mode": "sequence",
-      "error": "You have reached your daily email sending quota."
-    },
-    {
-      "id": "log_1795299317674_oz5ce",
-      "sentAt": "2026-11-21T22:15:17.675Z",
-      "checkoutId": 48769518567753,
-      "customerEmail": "quiet.harbor503+shop.thedentalshaman.com@ilovemyemail.net",
-      "customerName": "Valued Customer",
-      "templateId": 1,
-      "templateName": "Stage 1: Cart Saved Check-in",
-      "subject": "Did something go wrong with your order, Valued Customer?",
-      "status": "failed",
-      "mode": "sequence",
-      "error": "You have reached your daily email sending quota."
-    },
-    {
-      "id": "log_1795299312935_faiwc",
-      "sentAt": "2026-11-21T22:15:12.935Z",
-      "checkoutId": 48639041012041,
-      "customerEmail": "sharongweta71@icloud.com",
-      "customerName": "sharon gweta",
-      "templateId": 1,
-      "templateName": "Stage 1: Cart Saved Check-in",
-      "subject": "Did something go wrong with your order, sharon?",
-      "status": "failed",
-      "mode": "sequence",
-      "error": "You have reached your daily email sending quota."
-    },
-    {
-      "id": "log_1795299311579_nnkkn",
-      "sentAt": "2026-11-21T22:15:11.579Z",
-      "checkoutId": 48769520271689,
-      "customerEmail": "quiet.harbor503+shop.thedentalshaman.com@ilovemyemail.net",
-      "customerName": "Valued Customer",
-      "templateId": 1,
-      "templateName": "Stage 1: Cart Saved Check-in",
-      "subject": "Did something go wrong with your order, Valued Customer?",
-      "status": "failed",
-      "mode": "sequence",
-      "error": "You have reached your daily email sending quota."
-    },
-    {
-      "id": "log_1795299306814_wosns",
-      "sentAt": "2026-11-21T22:15:06.814Z",
-      "checkoutId": 48644304765257,
-      "customerEmail": "wendperry@aol.com",
-      "customerName": "Wendy Perry",
-      "templateId": 1,
-      "templateName": "Stage 1: Cart Saved Check-in",
-      "subject": "Did something go wrong with your order, Wendy?",
-      "status": "failed",
-      "mode": "sequence",
-      "error": "You have reached your daily email sending quota."
-    },
-    {
-      "id": "log_1795299305469_64sa2",
-      "sentAt": "2026-11-21T22:15:05.469Z",
-      "checkoutId": 48771595272521,
-      "customerEmail": "christinecarr.design@icloud.com",
-      "customerName": "Christine Carr",
-      "templateId": 1,
-      "templateName": "Stage 1: Cart Saved Check-in",
-      "subject": "Did something go wrong with your order, Christine?",
-      "status": "failed",
-      "mode": "sequence",
-      "error": "You have reached your daily email sending quota."
-    },
-    {
-      "id": "log_1795299300688_vo0li",
-      "sentAt": "2026-11-21T22:15:00.688Z",
-      "checkoutId": 48664623808841,
-      "customerEmail": "marionjknight@gmail.com",
-      "customerName": "Amy Knight",
-      "templateId": 1,
-      "templateName": "Stage 1: Cart Saved Check-in",
-      "subject": "Did something go wrong with your order, Amy?",
-      "status": "failed",
-      "mode": "sequence",
-      "error": "You have reached your daily email sending quota."
-    },
-    {
-      "id": "log_1795299299357_harr3",
-      "sentAt": "2026-11-21T22:14:59.357Z",
-      "checkoutId": 48775706181961,
-      "customerEmail": "musicalnotestherapy@yahoo.com",
-      "customerName": "CARL BEST",
-      "templateId": 1,
-      "templateName": "Stage 1: Cart Saved Check-in",
-      "subject": "Did something go wrong with your order, CARL?",
-      "status": "failed",
-      "mode": "sequence",
-      "error": "You have reached your daily email sending quota."
-    },
-    {
-      "id": "log_1795299294566_2vsr2",
-      "sentAt": "2026-11-21T22:14:54.566Z",
-      "checkoutId": 48676227219785,
-      "customerEmail": "mikaylas988@gmail.com",
-      "customerName": "Mikayla Stafford",
-      "templateId": 1,
-      "templateName": "Stage 1: Cart Saved Check-in",
-      "subject": "Did something go wrong with your order, Mikayla?",
-      "status": "failed",
-      "mode": "sequence",
-      "error": "You have reached your daily email sending quota."
-    },
-    {
-      "id": "log_1795299293249_qas03",
-      "sentAt": "2026-11-21T22:14:53.249Z",
-      "checkoutId": 48776855028041,
-      "customerEmail": "beachpalms1@gmail.com",
-      "customerName": "Marie-Louise Leuenberger",
-      "templateId": 1,
-      "templateName": "Stage 1: Cart Saved Check-in",
-      "subject": "Did something go wrong with your order, Marie-Louise?",
-      "status": "failed",
-      "mode": "sequence",
-      "error": "You have reached your daily email sending quota."
-    },
-    {
-      "id": "log_1795299288460_29r6n",
-      "sentAt": "2026-11-21T22:14:48.460Z",
-      "checkoutId": 48676220535113,
-      "customerEmail": "marketersabbir001@gmail.com",
-      "customerName": "Sabbir Ads",
-      "templateId": 1,
-      "templateName": "Stage 1: Cart Saved Check-in",
-      "subject": "Did something go wrong with your order, Sabbir?",
-      "status": "failed",
-      "mode": "sequence",
-      "error": "You have reached your daily email sending quota."
-    },
-    {
-      "id": "log_1795299287145_e10je",
-      "sentAt": "2026-11-21T22:14:47.145Z",
-      "checkoutId": 48800068010313,
-      "customerEmail": "lorieannt@gmail.com",
-      "customerName": "Lorie TURNER",
-      "templateId": 1,
-      "templateName": "Stage 1: Cart Saved Check-in",
-      "subject": "Did something go wrong with your order, Lorie?",
-      "status": "failed",
-      "mode": "sequence",
-      "error": "You have reached your daily email sending quota."
-    },
-    {
-      "id": "log_1795299282352_pfbm9",
-      "sentAt": "2026-11-21T22:14:42.352Z",
-      "checkoutId": 48725803794761,
-      "customerEmail": "mikaylas988@gmail.com",
-      "customerName": "Mikayla Stafford",
-      "templateId": 1,
-      "templateName": "Stage 1: Cart Saved Check-in",
-      "subject": "Did something go wrong with your order, Mikayla?",
-      "status": "failed",
-      "mode": "sequence",
-      "error": "You have reached your daily email sending quota."
-    },
-    {
-      "id": "log_1795299281036_6c479",
-      "sentAt": "2026-11-21T22:14:41.036Z",
-      "checkoutId": 48771424715081,
-      "customerEmail": "zenshahzad@gmail.com",
-      "customerName": "Z KHAN",
-      "templateId": 1,
-      "templateName": "Stage 1: Cart Saved Check-in",
-      "subject": "Did something go wrong with your order, Z?",
-      "status": "failed",
-      "mode": "sequence",
-      "error": "You have reached your daily email sending quota."
-    },
-    {
-      "id": "log_1795299276261_3c9ct",
-      "sentAt": "2026-11-21T22:14:36.261Z",
-      "checkoutId": 48740668145993,
-      "customerEmail": "Shery122@hotmail.com",
-      "customerName": "Sherry Peerin",
-      "templateId": 1,
-      "templateName": "Stage 1: Cart Saved Check-in",
-      "subject": "Did something go wrong with your order, Sherry?",
-      "status": "failed",
-      "mode": "sequence",
-      "error": "You have reached your daily email sending quota."
-    },
-    {
-      "id": "log_1795299274913_2czjx",
-      "sentAt": "2026-11-21T22:14:34.913Z",
-      "checkoutId": 48812859687241,
-      "customerEmail": "zenshahzad@gmail.com",
-      "customerName": "Z KHAN",
-      "templateId": 1,
-      "templateName": "Stage 1: Cart Saved Check-in",
-      "subject": "Did something go wrong with your order, Z?",
-      "status": "failed",
-      "mode": "sequence",
-      "error": "You have reached your daily email sending quota."
-    },
-    {
-      "id": "log_1795299270156_6w2tm",
-      "sentAt": "2026-11-21T22:14:30.156Z",
-      "checkoutId": 48767167988041,
-      "customerEmail": "dpickle2@yahoo.com",
-      "customerName": "DONNA PICCOLINO",
-      "templateId": 1,
-      "templateName": "Stage 1: Cart Saved Check-in",
-      "subject": "Did something go wrong with your order, DONNA?",
-      "status": "failed",
-      "mode": "sequence",
-      "error": "You have reached your daily email sending quota."
-    },
-    {
-      "id": "log_1795299268808_cppgz",
-      "sentAt": "2026-11-21T22:14:28.808Z",
-      "checkoutId": 48821454569801,
-      "customerEmail": "cavandental@gmail.com",
-      "customerName": "Cavan, An Wei Ho",
-      "templateId": 1,
-      "templateName": "Stage 1: Cart Saved Check-in",
-      "subject": "Did something go wrong with your order, Cavan,?",
-      "status": "failed",
-      "mode": "sequence",
-      "error": "You have reached your daily email sending quota."
-    },
-    {
-      "id": "log_1795299264045_gwzlg",
-      "sentAt": "2026-11-21T22:14:24.045Z",
-      "checkoutId": 48768811139401,
-      "customerEmail": "angelspen.oz@gmail.com",
-      "customerName": "Rossitza Hristova",
-      "templateId": 1,
-      "templateName": "Stage 1: Cart Saved Check-in",
-      "subject": "Did something go wrong with your order, Rossitza?",
-      "status": "failed",
-      "mode": "sequence",
-      "error": "You have reached your daily email sending quota."
-    },
-    {
-      "id": "log_1795299257919_vz2a7",
-      "sentAt": "2026-11-21T22:14:17.919Z",
-      "checkoutId": 48769518567753,
-      "customerEmail": "quiet.harbor503+shop.thedentalshaman.com@ilovemyemail.net",
-      "customerName": "Valued Customer",
-      "templateId": 1,
-      "templateName": "Stage 1: Cart Saved Check-in",
-      "subject": "Did something go wrong with your order, Valued Customer?",
-      "status": "failed",
-      "mode": "sequence",
-      "error": "You have reached your daily email sending quota."
-    },
-    {
-      "id": "log_1795299251791_xq5p2",
-      "sentAt": "2026-11-21T22:14:11.791Z",
-      "checkoutId": 48769520271689,
-      "customerEmail": "quiet.harbor503+shop.thedentalshaman.com@ilovemyemail.net",
-      "customerName": "Valued Customer",
-      "templateId": 1,
-      "templateName": "Stage 1: Cart Saved Check-in",
-      "subject": "Did something go wrong with your order, Valued Customer?",
-      "status": "failed",
-      "mode": "sequence",
-      "error": "You have reached your daily email sending quota."
-    },
-    {
-      "id": "log_1795299245662_9pwc6",
-      "sentAt": "2026-11-21T22:14:05.662Z",
-      "checkoutId": 48771595272521,
-      "customerEmail": "christinecarr.design@icloud.com",
-      "customerName": "Christine Carr",
-      "templateId": 1,
-      "templateName": "Stage 1: Cart Saved Check-in",
-      "subject": "Did something go wrong with your order, Christine?",
-      "status": "failed",
-      "mode": "sequence",
-      "error": "You have reached your daily email sending quota."
-    },
-    {
-      "id": "log_1795299239533_vczg5",
-      "sentAt": "2026-11-21T22:13:59.533Z",
-      "checkoutId": 48775706181961,
-      "customerEmail": "musicalnotestherapy@yahoo.com",
-      "customerName": "CARL BEST",
-      "templateId": 1,
-      "templateName": "Stage 1: Cart Saved Check-in",
-      "subject": "Did something go wrong with your order, CARL?",
-      "status": "failed",
-      "mode": "sequence",
-      "error": "You have reached your daily email sending quota."
-    },
-    {
-      "id": "log_1795299233423_1uhyy",
-      "sentAt": "2026-11-21T22:13:53.423Z",
-      "checkoutId": 48776855028041,
-      "customerEmail": "beachpalms1@gmail.com",
-      "customerName": "Marie-Louise Leuenberger",
-      "templateId": 1,
-      "templateName": "Stage 1: Cart Saved Check-in",
-      "subject": "Did something go wrong with your order, Marie-Louise?",
-      "status": "failed",
-      "mode": "sequence",
-      "error": "You have reached your daily email sending quota."
-    },
-    {
-      "id": "log_1795299227303_p48s6",
-      "sentAt": "2026-11-21T22:13:47.303Z",
-      "checkoutId": 48800068010313,
-      "customerEmail": "lorieannt@gmail.com",
-      "customerName": "Lorie TURNER",
-      "templateId": 1,
-      "templateName": "Stage 1: Cart Saved Check-in",
-      "subject": "Did something go wrong with your order, Lorie?",
-      "status": "failed",
-      "mode": "sequence",
-      "error": "You have reached your daily email sending quota."
-    },
-    {
-      "id": "log_1795299221193_gktb3",
-      "sentAt": "2026-11-21T22:13:41.193Z",
-      "checkoutId": 48771424715081,
-      "customerEmail": "zenshahzad@gmail.com",
-      "customerName": "Z KHAN",
-      "templateId": 1,
-      "templateName": "Stage 1: Cart Saved Check-in",
-      "subject": "Did something go wrong with your order, Z?",
-      "status": "failed",
-      "mode": "sequence",
-      "error": "You have reached your daily email sending quota."
-    },
-    {
-      "id": "log_1795299215232_vrzoh",
-      "sentAt": "2026-11-21T22:13:35.232Z",
-      "checkoutId": "test_checkout_1795299209130",
-      "customerEmail": "dev930@gmail.com",
-      "customerName": "Test Recipient",
-      "templateId": 5,
-      "templateName": "Stage 5: Final Notice & Cart Expiration",
-      "subject": "[Test Stage 5] Final Notice: We are releasing your reserved cart soon",
-      "status": "failed",
-      "mode": "manual",
-      "error": "You have reached your daily email sending quota."
-    },
-    {
-      "id": "log_1795299215067_3pb7t",
-      "sentAt": "2026-11-21T22:13:35.067Z",
-      "checkoutId": 48812859687241,
-      "customerEmail": "zenshahzad@gmail.com",
-      "customerName": "Z KHAN",
-      "templateId": 1,
-      "templateName": "Stage 1: Cart Saved Check-in",
-      "subject": "Did something go wrong with your order, Z?",
-      "status": "failed",
-      "mode": "sequence",
-      "error": "You have reached your daily email sending quota."
-    },
-    {
-      "id": "log_1795299208930_mpcz1",
-      "sentAt": "2026-11-21T22:13:28.930Z",
-      "checkoutId": 48821454569801,
-      "customerEmail": "cavandental@gmail.com",
-      "customerName": "Cavan, An Wei Ho",
-      "templateId": 1,
-      "templateName": "Stage 1: Cart Saved Check-in",
-      "subject": "Did something go wrong with your order, Cavan,?",
-      "status": "failed",
-      "mode": "sequence",
-      "error": "You have reached your daily email sending quota."
-    },
-    {
-      "id": "log_1795299208889_1q8q1",
-      "sentAt": "2026-11-21T22:13:28.889Z",
-      "checkoutId": "test_checkout_1795299202775",
-      "customerEmail": "dev930@gmail.com",
-      "customerName": "Test Recipient",
-      "templateId": 4,
-      "templateName": "Stage 4: Courtesy Incentive & eBook",
-      "subject": "[Test Stage 4] A courtesy benefit has been extended to your order",
-      "status": "failed",
-      "mode": "manual",
-      "error": "You have reached your daily email sending quota."
-    },
-    {
-      "id": "log_1795299202518_y7uqo",
-      "sentAt": "2026-11-21T22:13:22.518Z",
-      "checkoutId": "test_checkout_1795299196396",
-      "customerEmail": "dev930@gmail.com",
-      "customerName": "Test Recipient",
-      "templateId": 3,
-      "templateName": "Stage 3: Social Proof & Gum Health",
-      "subject": "[Test Stage 3] Real smiles, real relief: What happens when you switch to The Dental Shaman",
-      "status": "failed",
-      "mode": "manual",
-      "error": "You have reached your daily email sending quota."
-    },
-    {
-      "id": "log_1795299196157_nruzh",
-      "sentAt": "2026-11-21T22:13:16.157Z",
-      "checkoutId": "test_checkout_1795299190051",
-      "customerEmail": "dev930@gmail.com",
-      "customerName": "Test Recipient",
-      "templateId": 2,
-      "templateName": "Stage 2: Dr. Marc's Story & Clinical Ozone",
-      "subject": "[Test Stage 2] A note from Dr. Marc Mortiboys (BDS): The truth about flossing & ozone care",
-      "status": "failed",
-      "mode": "manual",
-      "error": "You have reached your daily email sending quota."
-    },
-    {
-      "id": "log_1795299189813_48ujt",
-      "sentAt": "2026-11-21T22:13:09.813Z",
-      "checkoutId": "test_checkout_1795299183687",
-      "customerEmail": "devnayem30@gmail.com",
-      "customerName": "Test Recipient",
-      "templateId": 1,
-      "templateName": "Stage 1: Cart Saved Check-in",
-      "subject": "[Test Stage 1] Did something go wrong with your order, Dr. Marc?",
-      "status": "failed",
-      "mode": "manual",
-      "error": "You have reached your daily email sending quota."
-    },
-    {
-      "id": "log_1795299183434_jt2i4",
-      "sentAt": "2026-11-21T22:13:03.434Z",
-      "checkoutId": "test_checkout_1795299177291",
-      "customerEmail": "dev930@gmail.com",
-      "customerName": "Test Recipient",
-      "templateId": 1,
-      "templateName": "Stage 1: Cart Saved Check-in",
-      "subject": "[Test Stage 1] Did something go wrong with your order, Dr. Marc?",
-      "status": "failed",
-      "mode": "manual",
-      "error": "You have reached your daily email sending quota."
-    },
-    {
       "id": "log_1795298647511_wlh3p",
       "sentAt": "2026-11-21T22:04:07.511Z",
       "checkoutId": 48832404816201,
@@ -1117,632 +675,722 @@
     "49189075321161": {
       "checkoutId": "49189075321161",
       "email": "Pippamurray@sky.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.864Z",
-      "resumedAt": "2026-11-21T21:01:20.864Z"
+      "resumedAt": "2026-11-21T21:01:20.864Z",
+      "deactivatedReason": "historical_reset"
     },
     "49185004061001": {
       "checkoutId": "49185004061001",
       "email": "kerrymoreland01@gmail.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.865Z",
-      "resumedAt": "2026-11-21T21:01:20.865Z"
+      "resumedAt": "2026-11-21T21:01:20.865Z",
+      "deactivatedReason": "historical_reset"
     },
     "49183440109897": {
       "checkoutId": "49183440109897",
       "email": "sherbert71@hotmail.co.uk",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.866Z",
-      "resumedAt": "2026-11-21T21:01:20.866Z"
+      "resumedAt": "2026-11-21T21:01:20.866Z",
+      "deactivatedReason": "historical_reset"
     },
     "49097377349961": {
       "checkoutId": "49097377349961",
       "email": "sue.humrich@glform.com.au",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.867Z",
-      "resumedAt": "2026-11-21T21:01:20.867Z"
+      "resumedAt": "2026-11-21T21:01:20.867Z",
+      "deactivatedReason": "historical_reset"
     },
     "49056828031305": {
       "checkoutId": "49056828031305",
       "email": "info@thedentalshaman.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.868Z",
-      "resumedAt": "2026-11-21T21:01:20.868Z"
+      "resumedAt": "2026-11-21T21:01:20.868Z",
+      "deactivatedReason": "historical_reset"
     },
     "49054083383625": {
       "checkoutId": "49054083383625",
       "email": "sabbirhossain404260@gmail.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.869Z",
-      "resumedAt": "2026-11-21T21:01:20.869Z"
+      "resumedAt": "2026-11-21T21:01:20.869Z",
+      "deactivatedReason": "historical_reset"
     },
     "49050519732553": {
       "checkoutId": "49050519732553",
       "email": "sabbirarnaf@gmail.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.870Z",
-      "resumedAt": "2026-11-21T21:01:20.870Z"
+      "resumedAt": "2026-11-21T21:01:20.870Z",
+      "deactivatedReason": "historical_reset"
     },
     "49040707354953": {
       "checkoutId": "49040707354953",
       "email": "info@thedentalshaman.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.871Z",
-      "resumedAt": "2026-11-21T21:01:20.871Z"
+      "resumedAt": "2026-11-21T21:01:20.871Z",
+      "deactivatedReason": "historical_reset"
     },
     "49040409428297": {
       "checkoutId": "49040409428297",
       "email": "bartelsbrendan@gmail.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.873Z",
-      "resumedAt": "2026-11-21T21:01:20.873Z"
+      "resumedAt": "2026-11-21T21:01:20.873Z",
+      "deactivatedReason": "historical_reset"
     },
     "49039615099209": {
       "checkoutId": "49039615099209",
       "email": "info@thedentalshaman.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.874Z",
-      "resumedAt": "2026-11-21T21:01:20.874Z"
+      "resumedAt": "2026-11-21T21:01:20.874Z",
+      "deactivatedReason": "historical_reset"
     },
     "48979046400329": {
       "checkoutId": "48979046400329",
       "email": "Rozza.french.rf@gmail.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.875Z",
-      "resumedAt": "2026-11-21T21:01:20.875Z"
+      "resumedAt": "2026-11-21T21:01:20.875Z",
+      "deactivatedReason": "historical_reset"
     },
     "48955838726473": {
       "checkoutId": "48955838726473",
       "email": "Info@nadjafranz.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.876Z",
-      "resumedAt": "2026-11-21T21:01:20.876Z"
+      "resumedAt": "2026-11-21T21:01:20.876Z",
+      "deactivatedReason": "historical_reset"
     },
     "48943465660745": {
       "checkoutId": "48943465660745",
       "email": "meganirenedennis1994@gmail.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.877Z",
-      "resumedAt": "2026-11-21T21:01:20.877Z"
+      "resumedAt": "2026-11-21T21:01:20.877Z",
+      "deactivatedReason": "historical_reset"
     },
     "48884515799369": {
       "checkoutId": "48884515799369",
       "email": "nisfimifta@gmail.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.878Z",
-      "resumedAt": "2026-11-21T21:01:20.878Z"
+      "resumedAt": "2026-11-21T21:01:20.878Z",
+      "deactivatedReason": "historical_reset"
     },
     "48868943298889": {
       "checkoutId": "48868943298889",
       "email": "froggs@hotmail.co.uk",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.879Z",
-      "resumedAt": "2026-11-21T21:01:20.879Z"
+      "resumedAt": "2026-11-21T21:01:20.879Z",
+      "deactivatedReason": "historical_reset"
     },
     "48868922622281": {
       "checkoutId": "48868922622281",
       "email": "froggs@hotmail.co.uk",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.880Z",
-      "resumedAt": "2026-11-21T21:01:20.880Z"
+      "resumedAt": "2026-11-21T21:01:20.880Z",
+      "deactivatedReason": "historical_reset"
     },
     "48868876091721": {
       "checkoutId": "48868876091721",
       "email": "froggs@hotmail.co.uk",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.881Z",
-      "resumedAt": "2026-11-21T21:01:20.881Z"
+      "resumedAt": "2026-11-21T21:01:20.881Z",
+      "deactivatedReason": "historical_reset"
     },
     "48856916066633": {
       "checkoutId": "48856916066633",
       "email": "kirenayembhai@gmail.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.929Z",
-      "resumedAt": "2026-11-21T21:01:20.929Z"
+      "resumedAt": "2026-11-21T21:01:20.929Z",
+      "deactivatedReason": "historical_reset"
     },
     "48715292016969": {
       "checkoutId": "48715292016969",
       "email": "nasratulnayem01@gmail.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.930Z",
-      "resumedAt": "2026-11-21T21:01:20.930Z"
+      "resumedAt": "2026-11-21T21:01:20.930Z",
+      "deactivatedReason": "historical_reset"
     },
     "48854468657481": {
       "checkoutId": "48854468657481",
       "email": "marketersabbir001@gmail.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.931Z",
-      "resumedAt": "2026-11-21T21:01:20.931Z"
+      "resumedAt": "2026-11-21T21:01:20.931Z",
+      "deactivatedReason": "historical_reset"
     },
     "48842276569417": {
       "checkoutId": "48842276569417",
       "email": "dr.donna4health@gmail.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.933Z",
-      "resumedAt": "2026-11-21T21:01:20.933Z"
+      "resumedAt": "2026-11-21T21:01:20.933Z",
+      "deactivatedReason": "historical_reset"
     },
     "48832404816201": {
       "checkoutId": "48832404816201",
       "email": "tichc98@gmail.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.934Z",
-      "resumedAt": "2026-11-21T21:01:20.934Z"
+      "resumedAt": "2026-11-21T21:01:20.934Z",
+      "deactivatedReason": "historical_reset"
     },
     "48821454569801": {
       "checkoutId": "48821454569801",
       "email": "cavandental@gmail.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.935Z",
-      "resumedAt": "2026-11-21T21:01:20.935Z"
+      "resumedAt": "2026-11-21T21:01:20.935Z",
+      "deactivatedReason": "historical_reset"
     },
     "48812859687241": {
       "checkoutId": "48812859687241",
       "email": "zenshahzad@gmail.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.936Z",
-      "resumedAt": "2026-11-21T21:01:20.936Z"
+      "resumedAt": "2026-11-21T21:01:20.936Z",
+      "deactivatedReason": "historical_reset"
     },
     "48771424715081": {
       "checkoutId": "48771424715081",
       "email": "zenshahzad@gmail.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.937Z",
-      "resumedAt": "2026-11-21T21:01:20.937Z"
+      "resumedAt": "2026-11-21T21:01:20.937Z",
+      "deactivatedReason": "historical_reset"
     },
     "48800068010313": {
       "checkoutId": "48800068010313",
       "email": "lorieannt@gmail.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.938Z",
-      "resumedAt": "2026-11-21T21:01:20.938Z"
+      "resumedAt": "2026-11-21T21:01:20.938Z",
+      "deactivatedReason": "historical_reset"
     },
     "48776855028041": {
       "checkoutId": "48776855028041",
       "email": "beachpalms1@gmail.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.939Z",
-      "resumedAt": "2026-11-21T21:01:20.939Z"
+      "resumedAt": "2026-11-21T21:01:20.939Z",
+      "deactivatedReason": "historical_reset"
     },
     "48775706181961": {
       "checkoutId": "48775706181961",
       "email": "musicalnotestherapy@yahoo.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.940Z",
-      "resumedAt": "2026-11-21T21:01:20.940Z"
+      "resumedAt": "2026-11-21T21:01:20.940Z",
+      "deactivatedReason": "historical_reset"
     },
     "48771595272521": {
       "checkoutId": "48771595272521",
       "email": "christinecarr.design@icloud.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.941Z",
-      "resumedAt": "2026-11-21T21:01:20.941Z"
+      "resumedAt": "2026-11-21T21:01:20.941Z",
+      "deactivatedReason": "historical_reset"
     },
     "48769520271689": {
       "checkoutId": "48769520271689",
       "email": "quiet.harbor503+shop.thedentalshaman.com@ilovemyemail.net",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.942Z",
-      "resumedAt": "2026-11-21T21:01:20.942Z"
+      "resumedAt": "2026-11-21T21:01:20.942Z",
+      "deactivatedReason": "historical_reset"
     },
     "48769518567753": {
       "checkoutId": "48769518567753",
       "email": "quiet.harbor503+shop.thedentalshaman.com@ilovemyemail.net",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.943Z",
-      "resumedAt": "2026-11-21T21:01:20.943Z"
+      "resumedAt": "2026-11-21T21:01:20.943Z",
+      "deactivatedReason": "historical_reset"
     },
     "48768811139401": {
       "checkoutId": "48768811139401",
       "email": "angelspen.oz@gmail.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.944Z",
-      "resumedAt": "2026-11-21T21:01:20.944Z"
+      "resumedAt": "2026-11-21T21:01:20.944Z",
+      "deactivatedReason": "historical_reset"
     },
     "48767167988041": {
       "checkoutId": "48767167988041",
       "email": "dpickle2@yahoo.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.945Z",
-      "resumedAt": "2026-11-21T21:01:20.945Z"
+      "resumedAt": "2026-11-21T21:01:20.945Z",
+      "deactivatedReason": "historical_reset"
     },
     "48740668145993": {
       "checkoutId": "48740668145993",
       "email": "Shery122@hotmail.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.946Z",
-      "resumedAt": "2026-11-21T21:01:20.946Z"
+      "resumedAt": "2026-11-21T21:01:20.946Z",
+      "deactivatedReason": "historical_reset"
     },
     "48725803794761": {
       "checkoutId": "48725803794761",
       "email": "mikaylas988@gmail.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.948Z",
-      "resumedAt": "2026-11-21T21:01:20.948Z"
+      "resumedAt": "2026-11-21T21:01:20.948Z",
+      "deactivatedReason": "historical_reset"
     },
     "48676220535113": {
       "checkoutId": "48676220535113",
       "email": "marketersabbir001@gmail.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.949Z",
-      "resumedAt": "2026-11-21T21:01:20.949Z"
+      "resumedAt": "2026-11-21T21:01:20.949Z",
+      "deactivatedReason": "historical_reset"
     },
     "48676227219785": {
       "checkoutId": "48676227219785",
       "email": "mikaylas988@gmail.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.950Z",
-      "resumedAt": "2026-11-21T21:01:20.950Z"
+      "resumedAt": "2026-11-21T21:01:20.950Z",
+      "deactivatedReason": "historical_reset"
     },
     "48664623808841": {
       "checkoutId": "48664623808841",
       "email": "marionjknight@gmail.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.951Z",
-      "resumedAt": "2026-11-21T21:01:20.951Z"
+      "resumedAt": "2026-11-21T21:01:20.951Z",
+      "deactivatedReason": "historical_reset"
     },
     "48644304765257": {
       "checkoutId": "48644304765257",
       "email": "wendperry@aol.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.952Z",
-      "resumedAt": "2026-11-21T21:01:20.952Z"
+      "resumedAt": "2026-11-21T21:01:20.952Z",
+      "deactivatedReason": "historical_reset"
     },
     "48639041012041": {
       "checkoutId": "48639041012041",
       "email": "sharongweta71@icloud.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.953Z",
-      "resumedAt": "2026-11-21T21:01:20.953Z"
+      "resumedAt": "2026-11-21T21:01:20.953Z",
+      "deactivatedReason": "historical_reset"
     },
     "48638447681865": {
       "checkoutId": "48638447681865",
       "email": "jeantgo@gmail.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.954Z",
-      "resumedAt": "2026-11-21T21:01:20.954Z"
+      "resumedAt": "2026-11-21T21:01:20.954Z",
+      "deactivatedReason": "historical_reset"
     },
     "48614337675593": {
       "checkoutId": "48614337675593",
       "email": "iamhealed294@gmail.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.955Z",
-      "resumedAt": "2026-11-21T21:01:20.955Z"
+      "resumedAt": "2026-11-21T21:01:20.955Z",
+      "deactivatedReason": "historical_reset"
     },
     "48614314737993": {
       "checkoutId": "48614314737993",
       "email": "iamhealed294@gmail.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.957Z",
-      "resumedAt": "2026-11-21T21:01:20.957Z"
+      "resumedAt": "2026-11-21T21:01:20.957Z",
+      "deactivatedReason": "historical_reset"
     },
     "48607874580809": {
       "checkoutId": "48607874580809",
       "email": "angelagaskin@gmail.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.958Z",
-      "resumedAt": "2026-11-21T21:01:20.958Z"
+      "resumedAt": "2026-11-21T21:01:20.958Z",
+      "deactivatedReason": "historical_reset"
     },
     "48600030871881": {
       "checkoutId": "48600030871881",
       "email": "hj070551@gmail.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.959Z",
-      "resumedAt": "2026-11-21T21:01:20.959Z"
+      "resumedAt": "2026-11-21T21:01:20.959Z",
+      "deactivatedReason": "historical_reset"
     },
     "48596767867209": {
       "checkoutId": "48596767867209",
       "email": "janab86@yahoo.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.960Z",
-      "resumedAt": "2026-11-21T21:01:20.960Z"
+      "resumedAt": "2026-11-21T21:01:20.960Z",
+      "deactivatedReason": "historical_reset"
     },
     "48593771856201": {
       "checkoutId": "48593771856201",
       "email": "michelle_d999@hotmail.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.961Z",
-      "resumedAt": "2026-11-21T21:01:20.961Z"
+      "resumedAt": "2026-11-21T21:01:20.961Z",
+      "deactivatedReason": "historical_reset"
     },
     "47412618559817": {
       "checkoutId": "47412618559817",
       "email": "thedentalshaman@gmail.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.962Z",
-      "resumedAt": "2026-11-21T21:01:20.962Z"
+      "resumedAt": "2026-11-21T21:01:20.962Z",
+      "deactivatedReason": "historical_reset"
     },
     "48580835737929": {
       "checkoutId": "48580835737929",
       "email": "lc9547729@gmail.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.963Z",
-      "resumedAt": "2026-11-21T21:01:20.963Z"
+      "resumedAt": "2026-11-21T21:01:20.963Z",
+      "deactivatedReason": "historical_reset"
     },
     "48576026902857": {
       "checkoutId": "48576026902857",
       "email": "LuminaryMagEditorAJ@Proton.Me",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.965Z",
-      "resumedAt": "2026-11-21T21:01:20.965Z"
+      "resumedAt": "2026-11-21T21:01:20.965Z",
+      "deactivatedReason": "historical_reset"
     },
     "48574751899977": {
       "checkoutId": "48574751899977",
       "email": "dcperretta@gmail.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.966Z",
-      "resumedAt": "2026-11-21T21:01:20.966Z"
+      "resumedAt": "2026-11-21T21:01:20.966Z",
+      "deactivatedReason": "historical_reset"
     },
     "48557302513993": {
       "checkoutId": "48557302513993",
       "email": "sdbstrwf@gmail.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.967Z",
-      "resumedAt": "2026-11-21T21:01:20.967Z"
+      "resumedAt": "2026-11-21T21:01:20.967Z",
+      "deactivatedReason": "historical_reset"
     },
     "48548655661385": {
       "checkoutId": "48548655661385",
       "email": "bina4health@gmail.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.968Z",
-      "resumedAt": "2026-11-21T21:01:20.968Z"
+      "resumedAt": "2026-11-21T21:01:20.968Z",
+      "deactivatedReason": "historical_reset"
     },
     "48541573710153": {
       "checkoutId": "48541573710153",
       "email": "sharondeep_shergill@hotmail.co.uk",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.969Z",
-      "resumedAt": "2026-11-21T21:01:20.969Z"
+      "resumedAt": "2026-11-21T21:01:20.969Z",
+      "deactivatedReason": "historical_reset"
     },
     "48540790260041": {
       "checkoutId": "48540790260041",
       "email": "plateheads@msn.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.970Z",
-      "resumedAt": "2026-11-21T21:01:20.970Z"
+      "resumedAt": "2026-11-21T21:01:20.970Z",
+      "deactivatedReason": "historical_reset"
     },
     "48540265873737": {
       "checkoutId": "48540265873737",
       "email": "devnayem30@gmail.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.971Z",
-      "resumedAt": "2026-11-21T21:01:20.971Z"
+      "resumedAt": "2026-11-21T21:01:20.971Z",
+      "deactivatedReason": "historical_reset"
     },
     "48537006833993": {
       "checkoutId": "48537006833993",
       "email": "mariam.maa97@gmail.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.973Z",
-      "resumedAt": "2026-11-21T21:01:20.973Z"
+      "resumedAt": "2026-11-21T21:01:20.973Z",
+      "deactivatedReason": "historical_reset"
     },
     "48536996151625": {
       "checkoutId": "48536996151625",
       "email": "mariam.maa97@gmail.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.974Z",
-      "resumedAt": "2026-11-21T21:01:20.974Z"
+      "resumedAt": "2026-11-21T21:01:20.974Z",
+      "deactivatedReason": "historical_reset"
     },
     "48534752067913": {
       "checkoutId": "48534752067913",
       "email": "lalilalighthealing@gmail.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.975Z",
-      "resumedAt": "2026-11-21T21:01:20.975Z"
+      "resumedAt": "2026-11-21T21:01:20.975Z",
+      "deactivatedReason": "historical_reset"
     },
     "48529854824777": {
       "checkoutId": "48529854824777",
       "email": "terrie@newage.net.au",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.976Z",
-      "resumedAt": "2026-11-21T21:01:20.976Z"
+      "resumedAt": "2026-11-21T21:01:20.976Z",
+      "deactivatedReason": "historical_reset"
     },
     "48528490004809": {
       "checkoutId": "48528490004809",
       "email": "j-hurt@comcast.net",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.977Z",
-      "resumedAt": "2026-11-21T21:01:20.977Z"
+      "resumedAt": "2026-11-21T21:01:20.977Z",
+      "deactivatedReason": "historical_reset"
     },
     "48527820161353": {
       "checkoutId": "48527820161353",
       "email": "sweet.summer.rain@gmail.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.978Z",
-      "resumedAt": "2026-11-21T21:01:20.978Z"
+      "resumedAt": "2026-11-21T21:01:20.978Z",
+      "deactivatedReason": "historical_reset"
     },
     "48513047134537": {
       "checkoutId": "48513047134537",
       "email": "Info@nadjafranz.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.980Z",
-      "resumedAt": "2026-11-21T21:01:20.980Z"
+      "resumedAt": "2026-11-21T21:01:20.980Z",
+      "deactivatedReason": "historical_reset"
     },
     "48513045168457": {
       "checkoutId": "48513045168457",
       "email": "Info@nadjafranz.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.981Z",
-      "resumedAt": "2026-11-21T21:01:20.981Z"
+      "resumedAt": "2026-11-21T21:01:20.981Z",
+      "deactivatedReason": "historical_reset"
     },
     "48508668936521": {
       "checkoutId": "48508668936521",
       "email": "caro23@blueyonder.co.uk",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.982Z",
-      "resumedAt": "2026-11-21T21:01:20.982Z"
+      "resumedAt": "2026-11-21T21:01:20.982Z",
+      "deactivatedReason": "historical_reset"
     },
     "48499551502665": {
       "checkoutId": "48499551502665",
       "email": "Info@nadjafranz.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.983Z",
-      "resumedAt": "2026-11-21T21:01:20.983Z"
+      "resumedAt": "2026-11-21T21:01:20.983Z",
+      "deactivatedReason": "historical_reset"
     },
     "48498077761865": {
       "checkoutId": "48498077761865",
       "email": "quiet.harbor503+shop.thedentalshaman.com@ilovemyemail.net",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:20.984Z",
-      "resumedAt": "2026-11-21T21:01:20.984Z"
+      "resumedAt": "2026-11-21T21:01:20.984Z",
+      "deactivatedReason": "historical_reset"
     },
     "48498076647753": {
       "checkoutId": "48498076647753",
       "email": "quiet.harbor503+shop.thedentalshaman.com@ilovemyemail.net",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:21.029Z",
-      "resumedAt": "2026-11-21T21:01:21.029Z"
+      "resumedAt": "2026-11-21T21:01:21.029Z",
+      "deactivatedReason": "historical_reset"
     },
     "48496766517577": {
       "checkoutId": "48496766517577",
       "email": "missree1111@gmail.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:21.030Z",
-      "resumedAt": "2026-11-21T21:01:21.030Z"
+      "resumedAt": "2026-11-21T21:01:21.030Z",
+      "deactivatedReason": "historical_reset"
     },
     "48493218136393": {
       "checkoutId": "48493218136393",
       "email": "mariam.maa97@gmail.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:21.032Z",
-      "resumedAt": "2026-11-21T21:01:21.032Z"
+      "resumedAt": "2026-11-21T21:01:21.032Z",
+      "deactivatedReason": "historical_reset"
     },
     "48488032698697": {
       "checkoutId": "48488032698697",
       "email": "gaiacarpentry@gmail.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:21.033Z",
-      "resumedAt": "2026-11-21T21:01:21.033Z"
+      "resumedAt": "2026-11-21T21:01:21.033Z",
+      "deactivatedReason": "historical_reset"
     },
     "48474478149961": {
       "checkoutId": "48474478149961",
       "email": "melissa.wheeler@hotmail.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:21.034Z",
-      "resumedAt": "2026-11-21T21:01:21.034Z"
+      "resumedAt": "2026-11-21T21:01:21.034Z",
+      "deactivatedReason": "historical_reset"
     },
     "48457490694473": {
       "checkoutId": "48457490694473",
       "email": "mjfdgm@msn.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:21.035Z",
-      "resumedAt": "2026-11-21T21:01:21.035Z"
+      "resumedAt": "2026-11-21T21:01:21.035Z",
+      "deactivatedReason": "historical_reset"
     },
     "48457384067401": {
       "checkoutId": "48457384067401",
       "email": "mjfdgm@msn.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:21.037Z",
-      "resumedAt": "2026-11-21T21:01:21.037Z"
+      "resumedAt": "2026-11-21T21:01:21.037Z",
+      "deactivatedReason": "historical_reset"
     },
     "48446667030857": {
       "checkoutId": "48446667030857",
       "email": "terrie@newage.net.au",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:21.038Z",
-      "resumedAt": "2026-11-21T21:01:21.038Z"
+      "resumedAt": "2026-11-21T21:01:21.038Z",
+      "deactivatedReason": "historical_reset"
     },
     "48446663065929": {
       "checkoutId": "48446663065929",
       "email": "terrie@newage.net.au",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:21.039Z",
-      "resumedAt": "2026-11-21T21:01:21.039Z"
+      "resumedAt": "2026-11-21T21:01:21.039Z",
+      "deactivatedReason": "historical_reset"
     },
     "48428363678025": {
       "checkoutId": "48428363678025",
       "email": "penelope@hokum.com.au",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:21.040Z",
-      "resumedAt": "2026-11-21T21:01:21.040Z"
+      "resumedAt": "2026-11-21T21:01:21.040Z",
+      "deactivatedReason": "historical_reset"
     },
     "48417063731529": {
       "checkoutId": "48417063731529",
       "email": "amyzhux@gmail.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:21.041Z",
-      "resumedAt": "2026-11-21T21:01:21.041Z"
+      "resumedAt": "2026-11-21T21:01:21.041Z",
+      "deactivatedReason": "historical_reset"
     },
     "48414923489609": {
       "checkoutId": "48414923489609",
       "email": "copper615@yahoo.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:21.042Z",
-      "resumedAt": "2026-11-21T21:01:21.042Z"
+      "resumedAt": "2026-11-21T21:01:21.042Z",
+      "deactivatedReason": "historical_reset"
     },
     "48414192435529": {
       "checkoutId": "48414192435529",
       "email": "sheepish1666@hotmail.co.uk",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:21.044Z",
-      "resumedAt": "2026-11-21T21:01:21.044Z"
+      "resumedAt": "2026-11-21T21:01:21.044Z",
+      "deactivatedReason": "historical_reset"
     },
     "48408044142921": {
       "checkoutId": "48408044142921",
       "email": "michael.jilwan@outlook.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:21.045Z",
-      "resumedAt": "2026-11-21T21:01:21.045Z"
+      "resumedAt": "2026-11-21T21:01:21.045Z",
+      "deactivatedReason": "historical_reset"
     },
     "48408025891145": {
       "checkoutId": "48408025891145",
       "email": "michael.jilwan@outlook.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:21.046Z",
-      "resumedAt": "2026-11-21T21:01:21.046Z"
+      "resumedAt": "2026-11-21T21:01:21.046Z",
+      "deactivatedReason": "historical_reset"
     },
     "48403016384841": {
       "checkoutId": "48403016384841",
       "email": "alexjcfang@gmail.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:21.047Z",
-      "resumedAt": "2026-11-21T21:01:21.047Z"
+      "resumedAt": "2026-11-21T21:01:21.047Z",
+      "deactivatedReason": "historical_reset"
     },
     "48393411264841": {
       "checkoutId": "48393411264841",
       "email": "sarah_jane_scott@yahoo.co.uk",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:21.049Z",
-      "resumedAt": "2026-11-21T21:01:21.049Z"
+      "resumedAt": "2026-11-21T21:01:21.049Z",
+      "deactivatedReason": "historical_reset"
     },
     "48369925914953": {
       "checkoutId": "48369925914953",
       "email": "csr@myurbain.co.uk",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:21.050Z",
-      "resumedAt": "2026-11-21T21:01:21.050Z"
+      "resumedAt": "2026-11-21T21:01:21.050Z",
+      "deactivatedReason": "historical_reset"
     },
     "48359714062665": {
       "checkoutId": "48359714062665",
       "email": "travis.bro.howell@gmail.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:21.051Z",
-      "resumedAt": "2026-11-21T21:01:21.051Z"
+      "resumedAt": "2026-11-21T21:01:21.051Z",
+      "deactivatedReason": "historical_reset"
     },
     "48359698399561": {
       "checkoutId": "48359698399561",
       "email": "travis.bro.howell@gmail.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:21.052Z",
-      "resumedAt": "2026-11-21T21:01:21.052Z"
+      "resumedAt": "2026-11-21T21:01:21.052Z",
+      "deactivatedReason": "historical_reset"
     },
     "48357499437385": {
       "checkoutId": "48357499437385",
       "email": "trishkoehler29@gmail.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:21.053Z",
-      "resumedAt": "2026-11-21T21:01:21.053Z"
+      "resumedAt": "2026-11-21T21:01:21.053Z",
+      "deactivatedReason": "historical_reset"
     },
     "48344327651657": {
       "checkoutId": "48344327651657",
       "email": "sschukra@gmail.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:21.054Z",
-      "resumedAt": "2026-11-21T21:01:21.054Z"
+      "resumedAt": "2026-11-21T21:01:21.054Z",
+      "deactivatedReason": "historical_reset"
     },
     "48339772735817": {
       "checkoutId": "48339772735817",
       "email": "faedollin@gmail.com",
-      "active": true,
+      "active": false,
       "startedAt": "2026-11-21T21:01:21.056Z",
-      "resumedAt": "2026-11-21T21:01:21.056Z"
+      "resumedAt": "2026-11-21T21:01:21.056Z",
+      "deactivatedReason": "historical_reset"
     }
   },
   "suppressions": []

@@ -937,31 +937,31 @@ function renderLogs() {
     const isSent = l.status === 'sent';
     const statusPill = isSent 
       ? `<span class="status-pill converted"><span class="dot"></span> Delivered</span>` 
-      : `<span class="status-pill pending"><span class="dot"></span> Failed</span>`;
+      : `<span class="status-pill failed"><span class="dot"></span> Failed</span>`;
 
     return `
       <tr>
-        <td style="font-size: 12px; color: var(--color-text-muted); white-space: nowrap;">
+        <td class="col-log-time" style="font-size: 12px; color: var(--color-text-muted); white-space: nowrap;">
           ${new Date(l.sentAt).toLocaleString()}
         </td>
-        <td>
-          <div style="font-weight: 600; color: var(--color-text-title);">${l.customerEmail}</div>
+        <td class="col-log-recipient">
+          <div style="font-weight: 600; color: var(--color-text-title); word-break: break-all;">${l.customerEmail}</div>
           ${l.customerName ? `<div style="font-size: 11.5px; color: var(--color-text-muted);">${l.customerName}</div>` : ''}
         </td>
-        <td>
+        <td class="col-log-stage">
           <span class="stage-pill s${l.templateId || 1}">Stage ${l.templateId || 1}</span>
         </td>
-        <td style="font-size: 12.5px; color: var(--color-text-body); max-width: 260px; line-height: 1.35;">
+        <td class="col-log-subject" style="font-size: 12.5px; color: var(--color-text-body); line-height: 1.35;">
           ${l.subject}
         </td>
-        <td>
+        <td class="col-log-mode">
           <span class="kpi-chip" style="text-transform: capitalize;">${l.mode || 'auto'}</span>
         </td>
-        <td>
+        <td class="col-log-status">
           ${statusPill}
         </td>
-        <td style="text-align: right; white-space: nowrap;">
-          <div style="display: inline-flex; gap: 4px;">
+        <td class="col-log-action" style="text-align: right; white-space: nowrap;">
+          <div style="display: inline-flex; gap: 4px; justify-content: flex-end;">
             <button class="action-review-btn" onclick="openEditLogModal('${l.id}')" title="Modify or Inspect Record" style="padding: 4px 8px;">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
               Edit
@@ -1079,6 +1079,40 @@ async function clearAllLogs() {
     }
   } catch (e) {
     showToast(`Error: ${e.message}`, true);
+  }
+}
+
+async function clearFailedLogs() {
+  if (!confirm('Are you sure you want to remove all failed log entries? This will cleanly purge failed delivery records.')) {
+    return;
+  }
+
+  const btn = document.getElementById('btnClearFailedLogs');
+  if (btn) {
+    btn.disabled = true;
+    btn.innerText = 'Purging...';
+  }
+
+  try {
+    const res = await authFetch('/api/logs/clear-failed', { method: 'POST' });
+    const data = await res.json();
+    if (data.success) {
+      showToast(`Cleaned: ${data.removedCount || 0} failed log record(s) removed.`);
+      await loadLogs();
+      loadStatus();
+    } else {
+      showToast(`Failed: ${data.error}`, true);
+    }
+  } catch (e) {
+    showToast(`Error: ${e.message}`, true);
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.innerHTML = `
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+        Remove Failed Logs
+      `;
+    }
   }
 }
 

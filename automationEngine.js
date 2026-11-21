@@ -89,10 +89,16 @@ class AutomationEngine {
     if (!checkout || !checkout.id || !checkout.email) return null;
     if (checkout.isCompleted || db.isSuppressed(checkout.email)) return null;
 
+    // Strict future-only safeguard: Skip historical checkouts (older than 2 hours)
+    if (checkout.ageHours && checkout.ageHours > 2) {
+      console.log(`[Automation Engine] Webhook checkout ${checkout.id} is older than 2 hours (${checkout.ageHours}h). Skipping historical cart.`);
+      return null;
+    }
+
     let seq = db.getCustomerSequence(checkout.id);
     if (!seq || !seq.active) {
       seq = db.startCustomerSequence(checkout.id, checkout.email);
-      console.log(`[Automation Engine] Auto-enrolled webhook abandoned checkout ${checkout.id} (${checkout.email}) into recovery sequence.`);
+      console.log(`[Automation Engine] Auto-enrolled incoming future checkout ${checkout.id} (${checkout.email}) into recovery sequence.`);
     }
 
     const settings = db.getSettings();
@@ -104,7 +110,7 @@ class AutomationEngine {
     if (stage1 && !db.hasSentTemplate(checkout.id, 1)) {
       const ageHours = checkout.ageHours || 0;
       if (ageHours >= Number(stage1.minAgeHours || 0) || Number(stage1.minAgeHours || 0) <= 0) {
-        console.log(`[Automation Engine] Dispatching Stage 1 to ${checkout.email}`);
+        console.log(`[Automation Engine] Dispatching Stage 1 to incoming checkout: ${checkout.email}`);
         const rendered = emailService.renderTemplate(1, checkout);
         const sendResult = await emailService.sendEmail({
           to: checkout.email,
@@ -175,8 +181,19 @@ class AutomationEngine {
 
     for (const checkoutId of activeIds) {
       const seq = sequences[checkoutId];
+      if (!seq || !seq.active || seq.deactivatedReason === 'historical_reset') {
+        continue;
+      }
+
       const checkout = checkouts.find(c => String(c.id) === String(checkoutId));
       if (!checkout || checkout.isCompleted || !checkout.email || db.isSuppressed(checkout.email)) {
+        continue;
+      }
+
+      // Safeguard: If checkout is older than 48 hours and hasn't started, deactivate historical sequence
+      if (checkout.ageHours > 48 && !db.hasSentTemplate(checkout.id, 1)) {
+        console.log(`[Sequence Watcher] Deactivating stale historical sequence for checkout ${checkout.id}`);
+        db.stopCustomerSequence(checkout.id);
         continue;
       }
 
@@ -235,6 +252,9 @@ class AutomationEngine {
 
       const now = new Date();
       const minCooldownHours = settings.minCooldownHours || 18;
+      const twoHoursAgo = now.getTime() - (2 * 60 * 60 * 1000);
+      const startedAtMs = settings.automationStartedAt ? new Date(settings.automationStartedAt).getTime() : twoHoursAgo;
+      const cutoffMs = Math.max(startedAtMs - (15 * 60 * 1000), twoHoursAgo);
 
       for (const checkout of checkouts) {
         if (checkout.isCompleted) {
@@ -249,10 +269,21 @@ class AutomationEngine {
           continue;
         }
 
-        // Auto-enroll new or un-enrolled open checkouts into multi-stage sequence
+        // STRICT FUTURE-ONLY SAFEGUARD:
+        // Never auto-enroll or auto-blast historical checkouts from days or weeks ago!
+        // Only carts created within the active Stage 1 discovery window (ageHours <= 2)
+        // AND created after the automation activation timestamp (with 15 min grace) are eligible.
+        const createdAtTime = new Date(checkout.createdAt || checkout.created_at || 0).getTime();
+        if (createdAtTime < cutoffMs || (checkout.ageHours !== undefined && checkout.ageHours > 2)) {
+          // Historical cart - skip auto-enrollment and auto-sending
+          skippedCount++;
+          continue;
+        }
+
+        // Auto-enroll new future open checkouts into multi-stage sequence
         if (!db.getCustomerSequence(checkout.id)) {
           db.startCustomerSequence(checkout.id, checkout.email);
-          console.log(`[Automation Engine] Auto-enrolled checkout ${checkout.id} (${checkout.email}) into recovery sequence.`);
+          console.log(`[Automation Engine] Auto-enrolled future checkout ${checkout.id} (${checkout.email}) into recovery sequence.`);
         }
 
         const lastSent = db.getLastSentForCheckout(checkout.id);

@@ -302,6 +302,17 @@ class Database {
     return false;
   }
 
+  clearFailedLogs() {
+    if (!this.data.emailLogs) return 0;
+    const initialLen = this.data.emailLogs.length;
+    this.data.emailLogs = this.data.emailLogs.filter(l => l.status !== 'failed');
+    const removedCount = initialLen - this.data.emailLogs.length;
+    if (removedCount > 0) {
+      this.save();
+    }
+    return removedCount;
+  }
+
   clearLogs() {
     this.data.emailLogs = [];
     this.save();

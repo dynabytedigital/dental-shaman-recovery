@@ -596,13 +596,22 @@ app.post('/api/automation/trigger', async (req, res) => {
 app.post('/api/automation/toggle', (req, res) => {
   try {
     const { enabled } = req.body;
-    const settings = db.updateSettings({ automationEnabled: Boolean(enabled) });
+    const isEnabled = Boolean(enabled);
+    const updatePayload = { automationEnabled: isEnabled };
+    if (isEnabled) {
+      updatePayload.automationStartedAt = new Date().toISOString();
+    }
+    const settings = db.updateSettings(updatePayload);
     if (settings.automationEnabled) {
       automationEngine.start();
     } else {
       automationEngine.stop();
     }
-    res.json({ success: true, automationEnabled: settings.automationEnabled });
+    res.json({ 
+      success: true, 
+      automationEnabled: settings.automationEnabled,
+      automationStartedAt: settings.automationStartedAt 
+    });
   } catch (error) {
     res.status(500).json({ error: error.message });
   }
@@ -611,6 +620,20 @@ app.post('/api/automation/toggle', (req, res) => {
 // 10. Activity Logs API
 app.get('/api/logs', (req, res) => {
   res.json({ logs: db.getLogs() });
+});
+
+// Clear failed logs only
+app.post('/api/logs/clear-failed', (req, res) => {
+  try {
+    const removedCount = db.clearFailedLogs();
+    res.json({ 
+      success: true, 
+      removedCount, 
+      message: `Cleared ${removedCount} failed log record(s) successfully.` 
+    });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
 });
 
 // Delete specific log
