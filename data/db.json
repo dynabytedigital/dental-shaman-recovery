@@ -73,6 +73,32 @@
   },
   "emailLogs": [
     {
+      "id": "log_1795299215232_vrzoh",
+      "sentAt": "2026-11-21T22:13:35.232Z",
+      "checkoutId": "test_checkout_1795299209130",
+      "customerEmail": "dev930@gmail.com",
+      "customerName": "Test Recipient",
+      "templateId": 5,
+      "templateName": "Stage 5: Final Notice & Cart Expiration",
+      "subject": "[Test Stage 5] Final Notice: We are releasing your reserved cart soon",
+      "status": "failed",
+      "mode": "manual",
+      "error": "You have reached your daily email sending quota."
+    },
+    {
+      "id": "log_1795299215067_3pb7t",
+      "sentAt": "2026-11-21T22:13:35.067Z",
+      "checkoutId": 48812859687241,
+      "customerEmail": "zenshahzad@gmail.com",
+      "customerName": "Z KHAN",
+      "templateId": 1,
+      "templateName": "Stage 1: Cart Saved Check-in",
+      "subject": "Did something go wrong with your order, Z?",
+      "status": "failed",
+      "mode": "sequence",
+      "error": "You have reached your daily email sending quota."
+    },
+    {
       "id": "log_1795299208930_mpcz1",
       "sentAt": "2026-11-21T22:13:28.930Z",
       "checkoutId": 48821454569801,
