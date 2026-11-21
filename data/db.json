@@ -73,6 +73,19 @@
   },
   "emailLogs": [
     {
+      "id": "log_1795299202518_y7uqo",
+      "sentAt": "2026-11-21T22:13:22.518Z",
+      "checkoutId": "test_checkout_1795299196396",
+      "customerEmail": "dev930@gmail.com",
+      "customerName": "Test Recipient",
+      "templateId": 3,
+      "templateName": "Stage 3: Social Proof & Gum Health",
+      "subject": "[Test Stage 3] Real smiles, real relief: What happens when you switch to The Dental Shaman",
+      "status": "failed",
+      "mode": "manual",
+      "error": "You have reached your daily email sending quota."
+    },
+    {
       "id": "log_1795299196157_nruzh",
       "sentAt": "2026-11-21T22:13:16.157Z",
       "checkoutId": "test_checkout_1795299190051",
