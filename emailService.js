@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const axios = require('axios');
 const db = require('./database');
+const shopifyClient = require('./shopifyClient');
 
 class EmailService {
   constructor() {
@@ -98,34 +99,43 @@ class EmailService {
       `;
     }
 
-    const defaultImg = 'https://cdn.shopify.com/s/files/1/0946/8238/2665/files/ozone-water-flosser-white-compact-oral-irrigator.jpg';
-
     return items.map(item => {
-      const variantHtml = (item.variantTitle && item.variantTitle !== 'Default Title')
+      const cleanTitle = (item.title || 'Biological Oral Care')
+        .replace(/[\u{1F300}-\u{1F9FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}\u{1F600}-\u{1F64F}\u{1F680}-\u{1F6FF}]/gu, '')
+        .trim();
+
+      const variantHtml = (item.variantTitle && item.variantTitle !== 'Default Title' && item.variantTitle !== 'null')
         ? `<p style="color:#2D8B7A; font-size:11px; letter-spacing:1px; text-transform:uppercase; margin:0 0 8px 0; font-family:Arial,sans-serif; font-weight:bold;">${item.variantTitle}</p>`
         : '';
 
-      const itemImg = item.image || (item.title?.toLowerCase().includes('flosser') ? defaultImg : '');
-      const imgHtml = itemImg 
-        ? `<img src="${itemImg}" alt="${item.title}" width="85" style="display:block; margin:0 auto; height:auto; max-width:85px; border-radius:4px;" />`
-        : `<div style="width:75px; height:75px; background-color:#e8e3f5; border-radius:4px; margin:0 auto; line-height:75px; text-align:center; font-size:26px;">🌿</div>`;
+      const itemImg = item.image || shopifyClient.resolveItemImage(item);
+      const imgHtml = `
+        <table cellpadding="0" cellspacing="0" border="0" align="center" style="margin:0 auto; background-color:#ffffff; border-radius:6px; border:1px solid #eae5f4;">
+          <tr>
+            <td width="88" height="88" align="center" valign="middle" style="width:88px; height:88px; text-align:center; vertical-align:middle; padding:3px; background-color:#ffffff; border-radius:6px;">
+              <img src="${itemImg}" alt="${cleanTitle}" width="82" height="82" style="display:block; margin:0 auto; max-width:82px; max-height:82px; width:auto; height:auto; border-radius:4px;" />
+            </td>
+          </tr>
+        </table>
+      `;
+
+      const itemPrice = parseFloat(item.price || 0);
+      const priceDisplay = itemPrice > 0 ? `${currencySymbol}${itemPrice.toFixed(2)}` : 'Complimentary';
 
       return `
         <div style="background-color:#ffffff; border-radius:8px; border:1px solid #e4dff0; margin-bottom:12px; overflow:hidden; box-shadow:0 2px 8px rgba(74,48,96,0.06);">
           <table width="100%" cellpadding="0" cellspacing="0" border="0">
             <tr>
-              <td width="115" style="padding:0; vertical-align:middle; text-align:center; background:linear-gradient(135deg, #f5f2fc, #eef9f7); border-right:1px solid #e4dff0;">
-                <div style="padding:16px 8px;">
-                  ${imgHtml}
-                </div>
+              <td width="115" style="padding:10px 8px; vertical-align:middle; text-align:center; background:linear-gradient(135deg, #f5f2fc, #eef9f7); border-right:1px solid #e4dff0;">
+                ${imgHtml}
               </td>
               <td style="padding:18px 20px; vertical-align:middle; text-align:left;">
                 <p style="color:#4A3060; font-size:16px; font-weight:normal; margin:0 0 4px 0; font-style:italic; line-height:1.3; font-family:Georgia,'Times New Roman',serif;">
-                  ${item.title}
+                  ${cleanTitle}
                 </p>
                 ${variantHtml}
                 <p style="color:#888888; font-size:12px; margin:0 0 8px 0; font-family:Arial,sans-serif;">Quantity: ${item.quantity || 1}</p>
-                <p style="color:#4A3060; font-size:17px; font-weight:bold; margin:0; font-family:Arial,sans-serif;">${currencySymbol}${parseFloat(item.price || 0).toFixed(2)}</p>
+                <p style="color:#4A3060; font-size:17px; font-weight:bold; margin:0; font-family:Arial,sans-serif;">${priceDisplay}</p>
               </td>
             </tr>
           </table>
