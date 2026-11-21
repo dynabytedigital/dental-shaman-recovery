@@ -73,6 +73,19 @@
   },
   "emailLogs": [
     {
+      "id": "log_1795298555445_wmdln",
+      "sentAt": "2026-11-21T22:02:35.446Z",
+      "checkoutId": 49050519732553,
+      "customerEmail": "sabbirarnaf@gmail.com",
+      "customerName": "Sabbir Hossain",
+      "templateId": 1,
+      "templateName": "Stage 1: Cart Saved Check-in",
+      "subject": "Did something go wrong with your order, Sabbir?",
+      "status": "sent",
+      "mode": "sequence",
+      "messageId": "01a20021-f5f5-78f1-b997-ee492c69c200"
+    },
+    {
       "id": "log_1795298549302_dupqe",
       "sentAt": "2026-11-21T22:02:29.302Z",
       "checkoutId": 49054083383625,
