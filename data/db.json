@@ -73,6 +73,19 @@
   },
   "emailLogs": [
     {
+      "id": "log_1795293602361_1re21",
+      "sentAt": "2026-11-21T20:40:02.361Z",
+      "checkoutId": 49185004061001,
+      "customerEmail": "kerrymoreland01@gmail.com",
+      "customerName": "Kerry Moreland",
+      "templateId": 1,
+      "templateName": "Stage 1: Cart Saved Check-in",
+      "subject": "Did something go wrong with your order, Kerry?",
+      "status": "sent",
+      "mode": "auto",
+      "messageId": "01a1ffd6-61fc-7e6a-9f73-bc104b0fc8e2"
+    },
+    {
       "id": "log_1795293596192_41awe",
       "sentAt": "2026-11-21T20:39:56.192Z",
       "checkoutId": 49189075321161,
