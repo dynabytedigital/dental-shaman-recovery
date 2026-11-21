@@ -38,34 +38,6 @@ class ShopifyClient {
     }
   }
 
-  /**
-   * Fetches latest checkouts from Shopify
-   * @param {Object} options - { limit: 50, status: 'open' }
-   */
-  async getAbandonedCheckouts(options = {}) {
-    try {
-      const limit = options.limit || 50;
-      // Fetch open/uncompleted checkouts
-      const url = `${this.getBaseUrl()}/checkouts.json?limit=${limit}`;
-      const response = await axios.get(url, {
-        headers: this.getHeaders(),
-        timeout: 15000
-      });
-
-      const rawCheckouts = response.data.checkouts || [];
-
-      // Filter strictly to current open/abandoned checkouts (exclude completed orders) and sort newest first
-      const checkouts = rawCheckouts
-        .filter(c => !c.completed_at)
-        .sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
-
-      return checkouts.map(c => this.parseRawCheckout(c)).filter(Boolean);
-    } catch (error) {
-      console.error('Error fetching checkouts from Shopify:', error.response?.data || error.message);
-      throw error;
-    }
-  }
-
   parseRawCheckout(c) {
     if (!c) return null;
     const now = new Date();
@@ -122,15 +94,7 @@ class ShopifyClient {
       totalPrice: c.total_price,
       subtotalPrice: c.subtotal_price,
       currency: c.presentment_currency || c.currency || 'GBP',
-      currencySymbol: c.currency === 'GBP' ? '£' : (c.currency === 'USD' ? '
-  async getCheckoutById(id) {
-    const list = await this.getAbandonedCheckouts({ limit: 100 });
-    return list.find(c => String(c.id) === String(id));
-  }
-}
-
-module.exports = new ShopifyClient();
- : '£'),
+      currencySymbol: c.currency === 'USD' ? '$' : '£',
       createdAt: c.created_at,
       updatedAt: c.updated_at,
       completedAt: c.completed_at,
@@ -143,6 +107,33 @@ module.exports = new ShopifyClient();
       country,
       countryCode
     };
+  }
+
+  /**
+   * Fetches latest checkouts from Shopify
+   * @param {Object} options - { limit: 50, status: 'open' }
+   */
+  async getAbandonedCheckouts(options = {}) {
+    try {
+      const limit = options.limit || 50;
+      const url = `${this.getBaseUrl()}/checkouts.json?limit=${limit}`;
+      const response = await axios.get(url, {
+        headers: this.getHeaders(),
+        timeout: 15000
+      });
+
+      const rawCheckouts = response.data.checkouts || [];
+
+      // Filter strictly to current open/abandoned checkouts (exclude completed orders) and sort newest first
+      const checkouts = rawCheckouts
+        .filter(c => !c.completed_at)
+        .sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
+
+      return checkouts.map(c => this.parseRawCheckout(c)).filter(Boolean);
+    } catch (error) {
+      console.error('Error fetching checkouts from Shopify:', error.response?.data || error.message);
+      throw error;
+    }
   }
 
   /**
