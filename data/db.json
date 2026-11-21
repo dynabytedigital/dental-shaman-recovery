@@ -73,6 +73,32 @@
   },
   "emailLogs": [
     {
+      "id": "log_1795299300688_vo0li",
+      "sentAt": "2026-11-21T22:15:00.688Z",
+      "checkoutId": 48664623808841,
+      "customerEmail": "marionjknight@gmail.com",
+      "customerName": "Amy Knight",
+      "templateId": 1,
+      "templateName": "Stage 1: Cart Saved Check-in",
+      "subject": "Did something go wrong with your order, Amy?",
+      "status": "failed",
+      "mode": "sequence",
+      "error": "You have reached your daily email sending quota."
+    },
+    {
+      "id": "log_1795299299357_harr3",
+      "sentAt": "2026-11-21T22:14:59.357Z",
+      "checkoutId": 48775706181961,
+      "customerEmail": "musicalnotestherapy@yahoo.com",
+      "customerName": "CARL BEST",
+      "templateId": 1,
+      "templateName": "Stage 1: Cart Saved Check-in",
+      "subject": "Did something go wrong with your order, CARL?",
+      "status": "failed",
+      "mode": "sequence",
+      "error": "You have reached your daily email sending quota."
+    },
+    {
       "id": "log_1795299294566_2vsr2",
       "sentAt": "2026-11-21T22:14:54.566Z",
       "checkoutId": 48676227219785,
