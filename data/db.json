@@ -73,6 +73,32 @@
   },
   "emailLogs": [
     {
+      "id": "log_1795299208930_mpcz1",
+      "sentAt": "2026-11-21T22:13:28.930Z",
+      "checkoutId": 48821454569801,
+      "customerEmail": "cavandental@gmail.com",
+      "customerName": "Cavan, An Wei Ho",
+      "templateId": 1,
+      "templateName": "Stage 1: Cart Saved Check-in",
+      "subject": "Did something go wrong with your order, Cavan,?",
+      "status": "failed",
+      "mode": "sequence",
+      "error": "You have reached your daily email sending quota."
+    },
+    {
+      "id": "log_1795299208889_1q8q1",
+      "sentAt": "2026-11-21T22:13:28.889Z",
+      "checkoutId": "test_checkout_1795299202775",
+      "customerEmail": "dev930@gmail.com",
+      "customerName": "Test Recipient",
+      "templateId": 4,
+      "templateName": "Stage 4: Courtesy Incentive & eBook",
+      "subject": "[Test Stage 4] A courtesy benefit has been extended to your order",
+      "status": "failed",
+      "mode": "manual",
+      "error": "You have reached your daily email sending quota."
+    },
+    {
       "id": "log_1795299202518_y7uqo",
       "sentAt": "2026-11-21T22:13:22.518Z",
       "checkoutId": "test_checkout_1795299196396",
