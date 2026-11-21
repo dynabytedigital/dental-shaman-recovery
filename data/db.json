@@ -73,6 +73,19 @@
   },
   "emailLogs": [
     {
+      "id": "log_1795262650812_fy6p5",
+      "sentAt": "2026-11-21T12:04:10.812Z",
+      "checkoutId": 49183440109897,
+      "customerEmail": "sherbert71@hotmail.co.uk",
+      "customerName": "Sarah Waldron",
+      "templateId": 1,
+      "templateName": "Stage 1: Cart Saved Check-in",
+      "subject": "Did something go wrong with your order, Sarah?",
+      "status": "sent",
+      "mode": "auto",
+      "messageId": "01a1fdfe-1984-7617-b091-b6f429cc1960"
+    },
+    {
       "id": "log_1795262639316_d8ot3",
       "sentAt": "2026-11-21T12:03:59.316Z",
       "checkoutId": "test_checkout_1795262633144",
