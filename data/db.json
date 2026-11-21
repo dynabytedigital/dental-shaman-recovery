@@ -73,6 +73,32 @@
   },
   "emailLogs": [
     {
+      "id": "log_1795262675294_vw47x",
+      "sentAt": "2026-11-21T12:04:35.294Z",
+      "checkoutId": 49050519732553,
+      "customerEmail": "sabbirarnaf@gmail.com",
+      "customerName": "Sabbir Hossain",
+      "templateId": 5,
+      "templateName": "Stage 5: Final Notice & Cart Expiration",
+      "subject": "Final Notice: We are releasing your reserved cart soon",
+      "status": "sent",
+      "mode": "auto",
+      "messageId": "01a1fdfe-7928-70e9-bcff-43194f259f77"
+    },
+    {
+      "id": "log_1795262674236_lxv0t",
+      "sentAt": "2026-11-21T12:04:34.236Z",
+      "checkoutId": "test_checkout_1795262668133",
+      "customerEmail": "devnayem30@gmail.com",
+      "customerName": "Test Recipient",
+      "templateId": 4,
+      "templateName": "Stage 4: Courtesy Incentive & eBook",
+      "subject": "[Test Stage 4] A courtesy benefit has been extended to your order",
+      "status": "sent",
+      "mode": "manual",
+      "messageId": "01a1fdfe-7504-7558-9049-000d31c7b8f4"
+    },
+    {
       "id": "log_1795262669191_1ny8p",
       "sentAt": "2026-11-21T12:04:29.191Z",
       "checkoutId": 49054083383625,
