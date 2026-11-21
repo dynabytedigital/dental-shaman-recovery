@@ -73,6 +73,32 @@
   },
   "emailLogs": [
     {
+      "id": "log_1795262669191_1ny8p",
+      "sentAt": "2026-11-21T12:04:29.191Z",
+      "checkoutId": 49054083383625,
+      "customerEmail": "sabbirhossain404260@gmail.com",
+      "customerName": "Valued Customer",
+      "templateId": 5,
+      "templateName": "Stage 5: Final Notice & Cart Expiration",
+      "subject": "Final Notice: We are releasing your reserved cart soon",
+      "status": "sent",
+      "mode": "auto",
+      "messageId": "01a1fdfe-614a-77ab-acfd-186eccb4d563"
+    },
+    {
+      "id": "log_1795262667870_v2w6i",
+      "sentAt": "2026-11-21T12:04:27.870Z",
+      "checkoutId": "test_checkout_1795262661740",
+      "customerEmail": "devnayem30@gmail.com",
+      "customerName": "Test Recipient",
+      "templateId": 3,
+      "templateName": "Stage 3: Social Proof & Gum Health",
+      "subject": "[Test Stage 3] Real smiles, real relief: What happens when you switch to The Dental Shaman",
+      "status": "sent",
+      "mode": "manual",
+      "messageId": "01a1fdfe-5c1f-7859-af96-0488e95511a7"
+    },
+    {
       "id": "log_1795262663075_j0gel",
       "sentAt": "2026-11-21T12:04:23.075Z",
       "checkoutId": 49056828031305,
