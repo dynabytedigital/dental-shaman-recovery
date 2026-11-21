@@ -73,6 +73,19 @@
   },
   "emailLogs": [
     {
+      "id": "log_1795262699862_6onn2",
+      "sentAt": "2026-11-21T12:04:59.862Z",
+      "checkoutId": 48979046400329,
+      "customerEmail": "Rozza.french.rf@gmail.com",
+      "customerName": "Rory French",
+      "templateId": 5,
+      "templateName": "Stage 5: Final Notice & Cart Expiration",
+      "subject": "Final Notice: We are releasing your reserved cart soon",
+      "status": "sent",
+      "mode": "auto",
+      "messageId": "01a1fdfe-d90d-76e3-8eea-40986d5b2770"
+    },
+    {
       "id": "log_1795262693714_0byaj",
       "sentAt": "2026-11-21T12:04:53.714Z",
       "checkoutId": 49039615099209,
