@@ -73,6 +73,19 @@
   },
   "emailLogs": [
     {
+      "id": "log_1795262656942_mrspf",
+      "sentAt": "2026-11-21T12:04:16.942Z",
+      "checkoutId": 49097377349961,
+      "customerEmail": "sue.humrich@glform.com.au",
+      "customerName": "Sue Humrich",
+      "templateId": 5,
+      "templateName": "Stage 5: Final Notice & Cart Expiration",
+      "subject": "Final Notice: We are releasing your reserved cart soon",
+      "status": "sent",
+      "mode": "auto",
+      "messageId": "01a1fdfe-3170-785e-8aa6-b82c20d9c34e"
+    },
+    {
       "id": "log_1795262650812_fy6p5",
       "sentAt": "2026-11-21T12:04:10.812Z",
       "checkoutId": 49183440109897,
