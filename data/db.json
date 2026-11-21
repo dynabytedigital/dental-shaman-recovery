@@ -1394,7 +1394,17 @@
     }
   },
   "suppressions": [],
-  "clicks": [],
+  "clicks": [
+    {
+      "id": "clk_1795305379240_u5yd",
+      "timestamp": "2026-11-21T23:56:19.240Z",
+      "dispatchId": "ping",
+      "destinationUrl": "https://shop.thedentalshaman.com",
+      "discountCode": "",
+      "ip": "103.58.73.129",
+      "userAgent": "Unknown Browser"
+    }
+  ],
   "opens": [
     {
       "id": "opn_1795305368731_m826",
