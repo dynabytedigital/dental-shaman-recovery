@@ -73,6 +73,19 @@
   },
   "emailLogs": [
     {
+      "id": "log_1795262687548_bj78d",
+      "sentAt": "2026-11-21T12:04:47.548Z",
+      "checkoutId": 49040409428297,
+      "customerEmail": "bartelsbrendan@gmail.com",
+      "customerName": "Brendan Bartels",
+      "templateId": 5,
+      "templateName": "Stage 5: Final Notice & Cart Expiration",
+      "subject": "Final Notice: We are releasing your reserved cart soon",
+      "status": "sent",
+      "mode": "auto",
+      "messageId": "01a1fdfe-a8f3-7860-b417-cadd66238e70"
+    },
+    {
       "id": "log_1795262681397_3h03w",
       "sentAt": "2026-11-21T12:04:41.397Z",
       "checkoutId": 49040707354953,
