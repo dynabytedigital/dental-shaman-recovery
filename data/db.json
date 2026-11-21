@@ -73,6 +73,32 @@
   },
   "emailLogs": [
     {
+      "id": "log_1795299264045_gwzlg",
+      "sentAt": "2026-11-21T22:14:24.045Z",
+      "checkoutId": 48768811139401,
+      "customerEmail": "angelspen.oz@gmail.com",
+      "customerName": "Rossitza Hristova",
+      "templateId": 1,
+      "templateName": "Stage 1: Cart Saved Check-in",
+      "subject": "Did something go wrong with your order, Rossitza?",
+      "status": "failed",
+      "mode": "sequence",
+      "error": "You have reached your daily email sending quota."
+    },
+    {
+      "id": "log_1795299257919_vz2a7",
+      "sentAt": "2026-11-21T22:14:17.919Z",
+      "checkoutId": 48769518567753,
+      "customerEmail": "quiet.harbor503+shop.thedentalshaman.com@ilovemyemail.net",
+      "customerName": "Valued Customer",
+      "templateId": 1,
+      "templateName": "Stage 1: Cart Saved Check-in",
+      "subject": "Did something go wrong with your order, Valued Customer?",
+      "status": "failed",
+      "mode": "sequence",
+      "error": "You have reached your daily email sending quota."
+    },
+    {
       "id": "log_1795299251791_xq5p2",
       "sentAt": "2026-11-21T22:14:11.791Z",
       "checkoutId": 48769520271689,
