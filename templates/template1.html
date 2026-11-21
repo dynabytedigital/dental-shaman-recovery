@@ -1,175 +1,134 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Did something go wrong with your order, {{first_name}}? - The Dental Shaman</title>
-  <style>
-    body {
-      margin: 0;
-      padding: 0;
-      background-color: #f6f6f7;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      color: #202223;
-      -webkit-font-smoothing: antialiased;
-    }
-    .email-wrapper {
-      width: 100%;
-      background-color: #f6f6f7;
-      padding: 40px 16px;
-    }
-    .email-container {
-      max-width: 580px;
-      margin: 0 auto;
-      background-color: #ffffff;
-      border-radius: 8px;
-      border: 1px solid #e1e3e5;
-      overflow: hidden;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-    }
-    .header-logo {
-      text-align: center;
-      padding: 36px 24px 20px;
-    }
-    .header-logo img {
-      max-height: 65px;
-      width: auto;
-      display: inline-block;
-    }
-    .content-body {
-      padding: 0 36px 36px;
-    }
-    .headline {
-      font-size: 20px;
-      font-weight: 700;
-      color: #111827;
-      margin: 0 0 16px;
-      letter-spacing: -0.3px;
-    }
-    .doctor-badge {
-      display: inline-block;
-      background: #f1f8f5;
-      border: 1px solid #b7dfd2;
-      border-radius: 4px;
-      padding: 6px 12px;
-      font-size: 12px;
-      font-weight: 600;
-      color: #008060;
-      margin-bottom: 20px;
-    }
-    .subtext {
-      font-size: 15px;
-      line-height: 1.65;
-      color: #374151;
-      margin: 0 0 18px;
-    }
-    .inquiry-card {
-      background: #fafbfc;
-      border-left: 3px solid #008060;
-      padding: 16px 20px;
-      margin: 24px 0;
-      font-size: 14px;
-      color: #374151;
-      line-height: 1.6;
-    }
-    .inquiry-card strong {
-      color: #111827;
-    }
-    .cta-block {
-      text-align: left;
-      margin: 28px 0;
-    }
-    .shopify-btn {
-      display: inline-block;
-      background-color: #008060;
-      color: #ffffff !important;
-      text-decoration: none;
-      padding: 14px 32px;
-      border-radius: 6px;
-      font-size: 15px;
-      font-weight: 600;
-      letter-spacing: 0.2px;
-    }
-    .cart-section-title {
-      font-size: 13px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: #6d7175;
-      padding-bottom: 8px;
-      border-bottom: 1px solid #e5e7eb;
-      margin-top: 32px;
-      margin-bottom: 12px;
-    }
-    .email-footer {
-      background-color: #fafbfc;
-      border-top: 1px solid #e1e3e5;
-      padding: 24px 36px;
-      text-align: center;
-      font-size: 12px;
-      color: #8c9196;
-      line-height: 1.6;
-    }
-    .email-footer a {
-      color: #6d7175;
-      text-decoration: underline;
-    }
-  </style>
-</head>
-<body>
-  <div class="email-wrapper">
-    <div class="email-container">
-      
-      <!-- Brand Logo Header -->
-      <div class="header-logo">
-        <a href="https://shop.thedentalshaman.com" target="_blank">
-          <img src="https://cdn.shopify.com/s/files/1/0946/8238/2665/files/THE_DENTAL_SHAMAN_LOGO.png?v=1746492717" alt="The Dental Shaman" />
-        </a>
+<!-- STAGE 1: CART SAVED CHECK-IN (1-2 HOURS) -->
+<style>
+  @keyframes tds-glow {
+    0%   { box-shadow: 0 0 0px #2D8B7A44; }
+    50%  { box-shadow: 0 0 18px #2D8B7A88; }
+    100% { box-shadow: 0 0 0px #2D8B7A44; }
+  }
+</style>
+
+<div style="font-family:Georgia,'Times New Roman',serif; max-width:600px; margin:0 auto; background-color:#faf8f5;">
+
+  <!-- TOP BRAND HEADER WITH LOGO -->
+  <div style="background-color:#2E1760; padding:22px 20px; text-align:center;">
+    <a href="https://shop.thedentalshaman.com" target="_blank" style="text-decoration:none; display:inline-block;">
+      <img src="https://cdn.shopify.com/s/files/1/0946/8238/2665/files/THE_DENTAL_SHAMAN_LOGO.png?v=1746492717"
+           alt="The Dental Shaman"
+           width="75"
+           style="max-height:68px; width:auto; display:block; margin:0 auto; border:0;">
+    </a>
+  </div>
+
+  <!-- TOP STRIP -->
+  <div style="background:linear-gradient(90deg, #2D8B7A, #4A3060); padding:10px 20px; text-align:center;">
+    <p style="margin:0; font-family:Arial,sans-serif; font-size:12px; font-weight:bold; letter-spacing:1.5px; color:#ffffff; text-transform:uppercase;">
+      Your cart is saved &nbsp;&middot;&nbsp; Reserved for 24 hours
+    </p>
+  </div>
+
+  <!-- HERO -->
+  <div style="background:linear-gradient(160deg, #2E1760 0%, #4A3060 50%, #1B3A4B 100%); padding:52px 36px 56px 36px; text-align:center; position:relative;">
+
+    <!-- DECORATIVE CIRCLE -->
+    <div style="width:70px; height:70px; border-radius:50%; border:2px solid #2D8B7A44; margin:0 auto 24px auto;">
+      <div style="width:50px; height:50px; border-radius:50%; background-color:#2D8B7A22; border:1px solid #2D8B7A; text-align:center; line-height:50px; font-size:22px; margin:10px auto 0 auto;">
+        🌿
       </div>
+    </div>
 
-      <!-- Main Content -->
-      <div class="content-body">
-        <div class="doctor-badge">From the Clinic of Dr. Marc Mortiboys (BDS)</div>
-        <h1 class="headline">Did something go wrong with your order, {{first_name}}?</h1>
-        
-        <p class="subtext">Dear {{first_name}},</p>
-        <p class="subtext">
-          I noticed you began placing an order with us on our clinic store earlier today, but didn't quite finish checking out.
-        </p>
-        <p class="subtext">
-          Whether you experienced an unexpected technical glitch, had a question regarding how our biological oral care products integrate with your routine, or simply wanted a moment to think it through — I completely understand.
-        </p>
+    <p style="color:#2D8B7A; font-size:11px; letter-spacing:2.5px; text-transform:uppercase; margin:0 0 14px 0; font-family:Arial,sans-serif; font-weight:bold;">
+      A personal note from Dr Marc
+    </p>
+    <h1 style="color:#ffffff; font-size:34px; font-weight:normal; margin:0 0 18px 0; line-height:1.2; font-style:italic;">
+      You were so close.<br>I kept your cart safe.
+    </h1>
+    <p style="color:#c9b8ff; font-size:15px; margin:0 auto 36px auto; line-height:1.75; font-family:Arial,sans-serif; max-width:430px;">
+      Life gets busy. I understand that. Your selected holistic oral care items are still here, waiting for you, exactly as you left them.
+    </p>
+    <a href="{{checkout_url}}"
+       style="display:inline-block; background-color:#2D8B7A; color:#ffffff; font-size:15px; font-weight:bold; padding:17px 46px; border-radius:3px; text-decoration:none; font-family:Arial,sans-serif; letter-spacing:0.5px;">
+      Return to My Cart &rarr;
+    </a>
+  </div>
 
-        <div class="inquiry-card">
-          <strong>Your cart has been safely reserved:</strong><br>
-          We have held your selected items so you don't have to search for them again. Whenever you're ready, you can seamlessly resume right where you left off.
-        </div>
+  <!-- MARC IMAGE — VERIFIED HIGH-RES HERO PHOTO -->
+  <div style="background-color:#ffffff; padding:0; margin:0; line-height:0;">
+    <img src="https://cdn.shopify.com/s/files/1/0946/8238/2665/files/Marc_the_Dental_Shaman_smiling_outdoors_in_a_tropical_setting_holding_two_ozone_water_flossers_embodying_a_holistic_approach_to_oral_health_and_wellness..png?v=1762607370"
+         alt="Dr Marc Mortiboys — The Dental Shaman"
+         style="display:block; width:100%; max-width:600px; height:auto; margin:0 auto;">
+  </div>
 
-        <div class="cta-block">
-          <a href="{{checkout_url}}" class="shopify-btn" target="_blank">Resume your order</a>
-        </div>
-
-        <div class="cart-section-title">Saved in your cart</div>
-        {{cart_items_html}}
-
-        <p class="subtext" style="font-size: 14px; margin-top: 24px; color: #4b5563;">
-          If you ran into any issues at checkout or if you have a clinical question about biological dentistry, please feel free to reply directly to this email (<strong>shop@thedentalshaman.com</strong>) — my team and I read every response.
-        </p>
-
-        <p class="subtext" style="font-size: 13.5px; margin-top: 24px;">
-          Warm regards,<br>
-          <strong>Dr. Marc Mortiboys (BDS)</strong><br>
-          <span style="font-size: 12px; color: #6d7175;">Founder & Holistic Dentist, The Dental Shaman</span>
-        </p>
-      </div>
-
-      <!-- Official Shopify Footer -->
-      <div class="email-footer">
-        <p style="margin: 0 0 6px;">The Dental Shaman &bull; 11 Long Reach, West Horsley, Surrey, KT24 6LZ, United Kingdom</p>
-        <p style="margin: 0;"><a href="https://shop.thedentalshaman.com">Visit our website</a></p>
-      </div>
-
+  <!-- MARC NOTE -->
+  <div style="background-color:#ffffff; padding:38px 42px 32px 42px; border-bottom:1px solid #ede8f5; text-align:left;">
+    <p style="color:#2D8B7A; font-size:10px; letter-spacing:2px; text-transform:uppercase; margin:0 0 16px 0; font-family:Arial,sans-serif; font-weight:bold;">From Marc</p>
+    <p style="color:#3a3040; font-size:15px; line-height:1.85; margin:0 0 14px 0;">
+      Whatever you chose, you picked it for a reason. These are not everyday commercial products. People come to them when they are ready for oral care that actually works, gently and without harsh chemicals.
+    </p>
+    <p style="color:#3a3040; font-size:15px; line-height:1.85; margin:0 0 14px 0;">
+      I have kept your cart safe for you. Just know it will only stay saved for another <strong>24 hours</strong> before it clears. I would hate for you to come back and find your selected protocol gone.
+    </p>
+    <p style="color:#3a3040; font-size:15px; line-height:1.85; margin:0;">
+      If anything is holding you back, or if you had a question about how to use these protocols, just reply to this email. I read every one myself.
+    </p>
+    <div style="margin-top:22px; padding-top:18px; border-top:1px solid #f0eaf8;">
+      <p style="color:#6a5a80; font-size:13px; margin:0; font-style:italic; font-family:Arial,sans-serif;">— Dr Marc Mortiboys, The Dental Shaman</p>
     </div>
   </div>
-</body>
-</html>
+
+  <!-- CART ITEMS HEADER -->
+  <div style="background-color:#faf8f5; padding:32px 20px 6px 20px;">
+    <p style="color:#4A3060; font-size:11px; letter-spacing:2px; text-transform:uppercase; margin:0 0 4px 6px; font-family:Arial,sans-serif; font-weight:bold;">What you left behind</p>
+    <p style="color:#999; font-size:12px; margin:0 0 18px 6px; font-family:Arial,sans-serif;">Still in your cart and ready to go.</p>
+
+    <!-- DYNAMIC CART ITEMS -->
+    {{cart_items_html}}
+  </div>
+
+  <!-- ORDER TOTAL -->
+  <div style="margin:0 20px; background-color:#ffffff; border-radius:8px; border:1px solid #e4dff0; padding:18px 22px; box-shadow:0 2px 8px rgba(74,48,96,0.06);">
+    <table width="100%" cellpadding="0" cellspacing="0" border="0">
+      <tr>
+        <td style="font-family:Arial,sans-serif; font-size:14px; color:#666;">Order total</td>
+        <td style="text-align:right; font-family:Arial,sans-serif; font-size:18px; font-weight:bold; color:#4A3060;">{{total_price}}</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- URGENCY BLOCK -->
+  <div style="margin:16px 20px 0 20px; background:linear-gradient(135deg, #4A3060, #2E1760); border-radius:8px; padding:24px 26px; text-align:center;">
+    <p style="color:#c9b8ff; font-size:13px; margin:0 0 6px 0; font-family:Arial,sans-serif;">Your cart is reserved for</p>
+    <p style="color:#ffffff; font-size:22px; font-weight:normal; margin:0 0 4px 0; font-style:italic;">24 hours only</p>
+    <p style="color:#a594e8; font-size:13px; margin:0; font-family:Arial,sans-serif;">After that it will clear and you will need to start again.</p>
+  </div>
+
+  <!-- FINAL CTA -->
+  <div style="padding:28px 34px 44px 34px; text-align:center; background-color:#faf8f5;">
+    <p style="color:#4A3060; font-size:19px; font-weight:normal; margin:0 0 8px 0; font-style:italic;">
+      Whenever you are ready.
+    </p>
+    <p style="color:#999; font-size:13px; margin:0 0 24px 0; font-family:Arial,sans-serif;">
+      Your cart clears in 24 hours. No pressure, just a gentle reminder.
+    </p>
+    <a href="{{checkout_url}}"
+       style="display:inline-block; background-color:#2D8B7A; color:#ffffff; font-size:15px; font-weight:bold; padding:18px 48px; border-radius:3px; text-decoration:none; font-family:Arial,sans-serif; letter-spacing:0.5px;">
+      Return to My Cart &rarr;
+    </a>
+    <p style="color:#bbb; font-size:12px; margin:16px 0 0 0; font-family:Arial,sans-serif;">
+      Questions? Reply to this email. Marc reads every one.
+    </p>
+  </div>
+
+  <!-- PURPLE PRACTICE FOOTER -->
+  <div style="background-color:#4A3060; padding:28px 24px; text-align:center; color:#ffffff;">
+    <p style="margin:0 0 6px 0; font-family:Arial,sans-serif; font-size:12px; color:#e4dff0; font-weight:bold;">
+      The Dental Shaman &bull; Dr. Marc Mortiboys (BDS)
+    </p>
+    <p style="margin:0 0 12px 0; font-family:Arial,sans-serif; font-size:11px; color:#c9b8ff; line-height:1.5;">
+      11 Long Reach, West Horsley, Surrey, KT24 6LZ, United Kingdom
+    </p>
+    <p style="margin:0; font-family:Arial,sans-serif; font-size:11px; color:#a594e8;">
+      No longer want to receive these emails? <a href="{{unsubscribe_url}}" style="color:#ffffff; text-decoration:underline;">Unsubscribe</a> &nbsp;|&nbsp; &copy; 2026 The Dental Shaman
+    </p>
+  </div>
+
+</div>

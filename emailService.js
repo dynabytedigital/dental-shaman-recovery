@@ -91,49 +91,47 @@ class EmailService {
 
   generateCartItemsHtml(items, currencySymbol = '£') {
     if (!items || items.length === 0) {
-      return '<p style="color: #6d7175; font-size: 14px; margin: 12px 0;">Your selected items</p>';
+      return `
+        <div style="background-color:#ffffff; border-radius:8px; border:1px solid #e4dff0; padding:20px; text-align:center; color:#666; font-family:Arial,sans-serif; font-size:14px;">
+          Your selected biological oral care items
+        </div>
+      `;
     }
 
     const defaultImg = 'https://cdn.shopify.com/s/files/1/0946/8238/2665/files/ozone-water-flosser-white-compact-oral-irrigator.jpg';
 
-    let rows = items.map(item => {
-      const variant = item.variantTitle && item.variantTitle !== 'Default Title' 
-        ? `<div style="font-size: 13px; color: #6d7175; margin-top: 2px;">${item.variantTitle}</div>` 
+    return items.map(item => {
+      const variantHtml = (item.variantTitle && item.variantTitle !== 'Default Title')
+        ? `<p style="color:#2D8B7A; font-size:11px; letter-spacing:1px; text-transform:uppercase; margin:0 0 8px 0; font-family:Arial,sans-serif; font-weight:bold;">${item.variantTitle}</p>`
         : '';
-      
+
       const itemImg = item.image || (item.title?.toLowerCase().includes('flosser') ? defaultImg : '');
       const imgHtml = itemImg 
-        ? `<img src="${itemImg}" alt="${item.title}" style="width: 64px; height: 64px; object-fit: contain; border-radius: 6px; border: 1px solid #e5e7eb; margin-right: 16px;" />`
-        : '';
+        ? `<img src="${itemImg}" alt="${item.title}" width="85" style="display:block; margin:0 auto; height:auto; max-width:85px; border-radius:4px;" />`
+        : `<div style="width:75px; height:75px; background-color:#e8e3f5; border-radius:4px; margin:0 auto; line-height:75px; text-align:center; font-size:26px;">🌿</div>`;
 
       return `
-        <tr style="border-bottom: 1px solid #e5e7eb;">
-          <td style="padding: 16px 0; vertical-align: middle;">
-            <div style="display: flex; align-items: center;">
-              ${imgHtml}
-              <div>
-                <div style="font-size: 14px; font-weight: 600; color: #111827; line-height: 1.4;">
-                  ${item.title}
+        <div style="background-color:#ffffff; border-radius:8px; border:1px solid #e4dff0; margin-bottom:12px; overflow:hidden; box-shadow:0 2px 8px rgba(74,48,96,0.06);">
+          <table width="100%" cellpadding="0" cellspacing="0" border="0">
+            <tr>
+              <td width="115" style="padding:0; vertical-align:middle; text-align:center; background:linear-gradient(135deg, #f5f2fc, #eef9f7); border-right:1px solid #e4dff0;">
+                <div style="padding:16px 8px;">
+                  ${imgHtml}
                 </div>
-                ${variant}
-                <div style="font-size: 13px; color: #6d7175; margin-top: 2px;">Quantity: ${item.quantity || 1}</div>
-              </div>
-            </div>
-          </td>
-          <td style="padding: 16px 0; text-align: right; vertical-align: middle; font-size: 14px; font-weight: 600; color: #111827; white-space: nowrap;">
-            ${currencySymbol}${parseFloat(item.price || 0).toFixed(2)}
-          </td>
-        </tr>
+              </td>
+              <td style="padding:18px 20px; vertical-align:middle; text-align:left;">
+                <p style="color:#4A3060; font-size:16px; font-weight:normal; margin:0 0 4px 0; font-style:italic; line-height:1.3; font-family:Georgia,'Times New Roman',serif;">
+                  ${item.title}
+                </p>
+                ${variantHtml}
+                <p style="color:#888888; font-size:12px; margin:0 0 8px 0; font-family:Arial,sans-serif;">Quantity: ${item.quantity || 1}</p>
+                <p style="color:#4A3060; font-size:17px; font-weight:bold; margin:0; font-family:Arial,sans-serif;">${currencySymbol}${parseFloat(item.price || 0).toFixed(2)}</p>
+              </td>
+            </tr>
+          </table>
+        </div>
       `;
     }).join('');
-
-    return `
-      <table style="width: 100%; border-collapse: collapse; margin: 16px 0;">
-        <tbody>
-          ${rows}
-        </tbody>
-      </table>
-    `;
   }
 
   renderTemplate(templateId, checkout, customSubject = null) {
@@ -161,6 +159,12 @@ class EmailService {
     if (!checkoutUrl) {
       checkoutUrl = 'https://shop.thedentalshaman.com/cart';
     }
+
+    // Attach 11% coupon discount code Marc11 for Stages 3, 4, and 5
+    if (Number(templateId) >= 3 && !checkoutUrl.includes('discount=')) {
+      checkoutUrl += (checkoutUrl.includes('?') ? '&' : '?') + 'discount=Marc11';
+    }
+
     const utmParam = `utm_source=recovery_engine&utm_medium=email&utm_campaign=abandoned_checkout_stage_${templateId}`;
     if (checkoutUrl.includes('?')) {
       if (!checkoutUrl.includes('utm_source')) {
@@ -173,6 +177,7 @@ class EmailService {
     const totalPrice = `${currency}${parseFloat(checkout.totalPrice || 0).toFixed(2)}`;
     const cartItemsHtml = this.generateCartItemsHtml(checkout.items, currency);
     const shopName = 'The Dental Shaman';
+    const unsubscribeUrl = `https://shop.thedentalshaman.com?action=unsubscribe&email=${encodeURIComponent(checkout.email || '')}`;
 
     let subject = customSubject || templateConfig.subject;
     subject = subject
@@ -189,7 +194,8 @@ class EmailService {
       .replace(/\{\{total_price\}\}/g, totalPrice)
       .replace(/\{\{cart_items_html\}\}/g, cartItemsHtml)
       .replace(/\{\{shop_name\}\}/g, shopName)
-      .replace(/\{\{discount_code\}\}/g, 'HOLISTIC10');
+      .replace(/\{\{discount_code\}\}/g, 'Marc11')
+      .replace(/\{\{unsubscribe_url\}\}/g, unsubscribeUrl);
 
     return {
       templateConfig,

@@ -26,52 +26,65 @@
     "templatesConfig": [
       {
         "id": 1,
-        "name": "Stage 1: Cart Saved Check-in",
+        "name": "Stage 1: Cart Saved Check-in (24h Reserved)",
         "minAgeHours": 1,
         "maxAgeHours": 23,
         "enabled": true,
-        "subject": "Did something go wrong with your order, {{first_name}}?",
+        "subject": "{{first_name}}, did something go wrong with your order?",
         "file": "template1.html"
       },
       {
         "id": 2,
-        "name": "Stage 2: Dr. Marc's Story & Clinical Ozone",
+        "name": "Stage 2: Biological Dentistry & Clinical Guidance",
         "minAgeHours": 24,
         "maxAgeHours": 47,
         "enabled": true,
-        "subject": "A note from Dr. Marc Mortiboys (BDS): The truth about flossing & ozone care",
+        "subject": "{{first_name}}, a quick clinical note from Dr Marc regarding your cart",
         "file": "template2.html"
       },
       {
         "id": 3,
-        "name": "Stage 3: Social Proof & Gum Health",
+        "name": "Stage 3: Holistic Welcome Courtesy (11% Off Marc11)",
         "minAgeHours": 48,
         "maxAgeHours": 71,
         "enabled": true,
-        "subject": "Real smiles, real relief: What happens when you switch to The Dental Shaman",
+        "subject": "{{first_name}}, a personal note from Dr Marc • 11% off your cart",
         "file": "template3.html"
       },
       {
         "id": 4,
-        "name": "Stage 4: Courtesy Incentive & eBook",
+        "name": "Stage 4: Patient Questions Answered & Clinical Q&A",
         "minAgeHours": 72,
         "maxAgeHours": 119,
         "enabled": true,
-        "subject": "A courtesy benefit has been extended to your order",
+        "subject": "{{first_name}}, common questions about your cart items (and 11% off)",
         "file": "template4.html"
       },
       {
         "id": 5,
-        "name": "Stage 5: Final Notice & Cart Expiration",
+        "name": "Stage 5: Final Call & Courtesy Cart Expiration",
         "minAgeHours": 120,
         "maxAgeHours": 336,
         "enabled": true,
-        "subject": "Final Notice: We are releasing your reserved cart soon",
+        "subject": "{{first_name}}, last chance: your cart and 11% discount expire today",
         "file": "template5.html"
       }
     ]
   },
   "emailLogs": [
+    {
+      "id": "log_1795301538060_4d5he",
+      "sentAt": "2026-11-21T22:52:18.060Z",
+      "checkoutId": 9988776655,
+      "customerEmail": "dev930@gmail.com",
+      "customerName": "Test Customer",
+      "templateId": 1,
+      "templateName": "Stage 1: Cart Saved Check-in (24h Reserved)",
+      "subject": "Test Customer, did something go wrong with your order?",
+      "status": "sent",
+      "mode": "test",
+      "messageId": "<dd61080c-15a9-18de-b9ba-f58ac2381ac3@thedentalshaman.com>"
+    },
     {
       "id": "log_1795298647511_wlh3p",
       "sentAt": "2026-11-21T22:04:07.511Z",
