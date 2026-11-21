@@ -73,6 +73,19 @@
   },
   "emailLogs": [
     {
+      "id": "log_1795298536989_xexke",
+      "sentAt": "2026-11-21T22:02:16.989Z",
+      "checkoutId": 49097377349961,
+      "customerEmail": "sue.humrich@glform.com.au",
+      "customerName": "Sue Humrich",
+      "templateId": 1,
+      "templateName": "Stage 1: Cart Saved Check-in",
+      "subject": "Did something go wrong with your order, Sue?",
+      "status": "sent",
+      "mode": "sequence",
+      "messageId": "01a20021-adda-747c-9754-15b697bad618"
+    },
+    {
       "id": "log_1795293602361_1re21",
       "sentAt": "2026-11-21T20:40:02.361Z",
       "checkoutId": 49185004061001,
