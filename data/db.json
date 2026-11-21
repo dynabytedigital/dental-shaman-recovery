@@ -73,6 +73,19 @@
   },
   "emailLogs": [
     {
+      "id": "log_1795299245662_9pwc6",
+      "sentAt": "2026-11-21T22:14:05.662Z",
+      "checkoutId": 48771595272521,
+      "customerEmail": "christinecarr.design@icloud.com",
+      "customerName": "Christine Carr",
+      "templateId": 1,
+      "templateName": "Stage 1: Cart Saved Check-in",
+      "subject": "Did something go wrong with your order, Christine?",
+      "status": "failed",
+      "mode": "sequence",
+      "error": "You have reached your daily email sending quota."
+    },
+    {
       "id": "log_1795299239533_vczg5",
       "sentAt": "2026-11-21T22:13:59.533Z",
       "checkoutId": 48775706181961,
