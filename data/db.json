@@ -73,6 +73,19 @@
   },
   "emailLogs": [
     {
+      "id": "log_1795298567771_srco0",
+      "sentAt": "2026-11-21T22:02:47.771Z",
+      "checkoutId": 49040409428297,
+      "customerEmail": "bartelsbrendan@gmail.com",
+      "customerName": "Brendan Bartels",
+      "templateId": 1,
+      "templateName": "Stage 1: Cart Saved Check-in",
+      "subject": "Did something go wrong with your order, Brendan?",
+      "status": "sent",
+      "mode": "sequence",
+      "messageId": "01a20022-2622-7d35-9359-e670f8cf3af4"
+    },
+    {
       "id": "log_1795298561640_79fz3",
       "sentAt": "2026-11-21T22:02:41.640Z",
       "checkoutId": 49040707354953,
