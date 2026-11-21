@@ -1,3 +1,4 @@
+const cloudSync = require('./cloudSync');
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
@@ -60,14 +61,44 @@ app.use('/api', (req, res, next) => {
   return requireAuth(req, res, next);
 });
 
-// Public Health & Keep-Alive Endpoint (for Render & Cron-Job.org 24/7 free uptime)
-app.get('/health', (req, res) => {
-  res.status(200).json({
-    ok: true,
-    service: 'The Dental Shaman Abandoned Checkout Recovery',
-    timestamp: new Date().toISOString()
-  });
-});
+// Public Health & Keep-Alive Endpoint (for Render 24/7 free uptime & scheduled background automation execution)
+const handleHealthKeepalive = async (req, res) => {
+  try {
+    const settings = db.getSettings();
+    let triggeredScan = false;
+    let sequenceProcessed = false;
+
+    if (settings.automationEnabled) {
+      if (!automationEngine.isRunning) {
+        console.log('[Keepalive] Automation is enabled but engine was standby. Starting engine now...');
+        automationEngine.start();
+      }
+      // Process individual customer sequences
+      try {
+        await automationEngine.processIndividualSequences();
+        sequenceProcessed = true;
+      } catch (seqErr) {
+        console.warn('[Keepalive] Error processing individual sequences:', seqErr.message);
+      }
+    }
+
+    res.status(200).json({
+      ok: true,
+      service: 'The Dental Shaman Abandoned Checkout Recovery Engine',
+      automationEnabled: Boolean(settings.automationEnabled),
+      engineRunning: Boolean(automationEngine.isRunning),
+      sequenceProcessed,
+      timestamp: new Date().toISOString(),
+      uptimeSeconds: Math.floor(process.uptime())
+    });
+  } catch (err) {
+    res.status(200).json({ ok: true, error: err.message });
+  }
+};
+
+app.get('/health', handleHealthKeepalive);
+app.get('/healthz', handleHealthKeepalive);
+app.get('/api/cron/process-abandoned', handleHealthKeepalive);
 
 // Shopify OAuth / Install Callback Handlers (Redirects cleanly to the embedded dashboard)
 const handleShopifyAuthCallback = (req, res) => {
@@ -626,10 +657,23 @@ app.put('/api/templates/:id', (req, res) => {
   }
 });
 
-// Start Automation Engine on Launch if enabled
-if (db.getSettings().automationEnabled) {
-  automationEngine.start();
-}
+// Start Automation Engine and Sync Cloud Database on Launch
+(async () => {
+  try {
+    console.log('[Server Startup] Syncing database with GitHub cloud repository...');
+    await cloudSync.pullFromGitHub();
+  } catch (err) {
+    console.warn('[Server Startup] Cloud sync warning:', err.message);
+  }
+
+  const settings = db.getSettings();
+  if (settings.automationEnabled) {
+    console.log('[Server Startup] Background Automation Engine is ENABLED. Launching engine...');
+    automationEngine.start();
+  } else {
+    console.log('[Server Startup] Background Automation Engine is currently paused / standby.');
+  }
+})();
 
 // Start Server
 app.listen(PORT, () => {

@@ -1,3 +1,4 @@
+const cloudSync = require('./cloudSync');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
@@ -17,13 +18,13 @@ const DEFAULT_DB = {
     senderName: process.env.DEFAULT_FROM_NAME || 'Dr. Marc Mortiboys | The Dental Shaman',
     senderEmail: process.env.DEFAULT_FROM_EMAIL || 'shop@thedentalshaman.com',
     replyTo: process.env.DEFAULT_REPLY_TO || 'shop@thedentalshaman.com',
-    emailService: process.env.RESEND_API_KEY ? 'resend' : 'smtp',
+    emailService: 'google_workspace',
     smtp: {
-      host: 'smtp.hostinger.com',
+      host: 'smtp.gmail.com',
       port: 465,
       secure: true,
       user: 'shop@thedentalshaman.com',
-      pass: 'mh1i-liei-n0u1-qa37'
+      pass: 'fyrteoildyxulyeh'
     },
     apiKey: process.env.RESEND_API_KEY || '',
     templatesConfig: [
@@ -96,6 +97,7 @@ class Database {
       });
       this.save();
     }
+    try { cloudSync.pullFromGitHub().catch(() => {}); } catch(e) {}
   }
 
   load() {
@@ -119,6 +121,7 @@ class Database {
       }
       fs.writeFileSync(DB_PATH, JSON.stringify(data, null, 2), 'utf-8');
       this.data = data;
+      try { cloudSync.schedulePush(); } catch(csErr) {}
     } catch (e) {
       console.error('Error saving db.json:', e);
     }
@@ -247,9 +250,18 @@ class Database {
   }
 
   getSettings() {
-    if (process.env.RESEND_API_KEY && (!this.data.settings.apiKey || this.data.settings.emailService === 'smtp')) {
-      this.data.settings.emailService = 'resend';
-      this.data.settings.apiKey = process.env.RESEND_API_KEY;
+    if (!this.data.settings) this.data.settings = {};
+    if (!this.data.settings.emailService) {
+      this.data.settings.emailService = 'google_workspace';
+    }
+    if (!this.data.settings.smtp) {
+      this.data.settings.smtp = {
+        host: process.env.SMTP_HOST || 'smtp.gmail.com',
+        port: parseInt(process.env.SMTP_PORT || '465', 10),
+        secure: true,
+        user: process.env.SMTP_USER || 'shop@thedentalshaman.com',
+        pass: process.env.SMTP_PASS || 'fyrteoildyxulyeh'
+      };
     }
     return this.data.settings;
   }

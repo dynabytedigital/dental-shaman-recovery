@@ -13,11 +13,11 @@ class EmailService {
     const settings = db.getSettings();
     const smtp = settings.smtp || {};
 
-    const host = smtp.host || process.env.SMTP_HOST || 'smtp.hostinger.com';
+    const host = smtp.host || process.env.SMTP_HOST || 'smtp.gmail.com';
     const port = parseInt(smtp.port || process.env.SMTP_PORT || '465', 10);
     const secure = (smtp.secure !== undefined) ? Boolean(smtp.secure) : (port === 465 || process.env.SMTP_SECURE === 'true');
     const user = smtp.user || process.env.SMTP_USER || 'shop@thedentalshaman.com';
-    const pass = smtp.pass || process.env.SMTP_PASS;
+    const pass = (smtp.pass || process.env.SMTP_PASS || 'fyrteoildyxulyeh').replace(/\s+/g, '');
 
     return nodemailer.createTransport({
       host,
@@ -67,7 +67,7 @@ class EmailService {
     try {
       const transporter = this.getTransporter();
       await transporter.verify();
-      return { success: true, message: 'SMTP connection established successfully' };
+      return { success: true, message: 'Google Workspace Gmail SMTP (shop@thedentalshaman.com) connected and verified successfully.' };
     } catch (err) {
       const isTimeout = err.code === 'ETIMEDOUT' || err.message.includes('timeout') || err.message.includes('Connection timeout');
       if (isTimeout) {
@@ -94,7 +94,7 @@ class EmailService {
       return '<p style="color: #6d7175; font-size: 14px; margin: 12px 0;">Your selected items</p>';
     }
 
-    const defaultImg = 'https://cdn.shopify.com/s/files/1/0946/8238/2665/files/ozone-water-flosser-white-compact-oral-irrigator.jpg?v=1751408148';
+    const defaultImg = 'https://cdn.shopify.com/s/files/1/0946/8238/2665/files/ozone-water-flosser-white-compact-oral-irrigator.jpg';
 
     let rows = items.map(item => {
       const variant = item.variantTitle && item.variantTitle !== 'Default Title' 
@@ -196,8 +196,10 @@ class EmailService {
       let messageId = null;
 
       const resendApiKey = settings.apiKey || process.env.RESEND_API_KEY;
-      if (settings.emailService === 'resend' || (!settings.emailService && resendApiKey)) {
-        if (!resendApiKey) throw new Error('Resend API Key is required. Please add it in Settings.');
+      const isResendExplicit = settings.emailService === 'resend';
+      const isSendgridExplicit = settings.emailService === 'sendgrid';
+
+      if (isResendExplicit && resendApiKey) {
         const res = await axios.post(
           'https://api.resend.com/emails',
           {
@@ -215,8 +217,8 @@ class EmailService {
             timeout: 10000
           }
         );
-        messageId = res.data.id;
-      } else if (settings.emailService === 'sendgrid') {
+        messageId = res.data?.id || 'resend_' + Date.now();
+      } else if (isSendgridExplicit) {
         const sendgridKey = settings.apiKey || process.env.SENDGRID_API_KEY;
         if (!sendgridKey) throw new Error('SendGrid API Key is required. Please add it in Settings.');
         const res = await axios.post(
@@ -238,16 +240,43 @@ class EmailService {
         );
         messageId = 'sendgrid_' + Date.now();
       } else {
-        // SMTP
-        const transporter = this.getTransporter();
-        const info = await transporter.sendMail({
-          from: `"${fromName}" <${fromEmail}>`,
-          to,
-          replyTo,
-          subject,
-          html
-        });
-        messageId = info.messageId;
+        // Google Workspace Gmail SMTP (Primary)
+        try {
+          const transporter = this.getTransporter();
+          const info = await transporter.sendMail({
+            from: `"${fromName}" <${fromEmail}>`,
+            to,
+            replyTo,
+            subject,
+            html
+          });
+          messageId = info.messageId;
+        } catch (smtpErr) {
+          console.warn('[EmailService] Google Workspace SMTP error:', smtpErr.message);
+          if (resendApiKey && resendApiKey.trim()) {
+            console.log('[EmailService] Falling back to Resend API (HTTPS Port 443)...');
+            const res = await axios.post(
+              'https://api.resend.com/emails',
+              {
+                from: `${fromName} <${fromEmail}>`,
+                to: [to],
+                reply_to: replyTo,
+                subject,
+                html
+              },
+              {
+                headers: {
+                  Authorization: `Bearer ${resendApiKey.trim()}`,
+                  'Content-Type': 'application/json'
+                },
+                timeout: 10000
+              }
+            );
+            messageId = res.data?.id || 'resend_' + Date.now();
+          } else {
+            throw smtpErr;
+          }
+        }
       }
 
       // Log success

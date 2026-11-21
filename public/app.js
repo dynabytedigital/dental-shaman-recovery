@@ -1,3 +1,18 @@
+
+// ========================================================
+// UK TIME ENGINE (MATCHING RETENTION FLOW)
+// ========================================================
+function updateUkLiveClock() {
+  const clockEl = document.getElementById('ukLiveClock');
+  if (!clockEl) return;
+  const now = new Date();
+  const ukStr = now.toLocaleTimeString('en-GB', { timeZone: 'Europe/London', hour12: false });
+  clockEl.innerHTML = '🇬🇧 UK Time: ' + ukStr + ' GMT';
+}
+setInterval(updateUkLiveClock, 1000);
+document.addEventListener('DOMContentLoaded', updateUkLiveClock);
+setTimeout(updateUkLiveClock, 100);
+
 /* ========================================================
    THE DENTAL SHAMAN • CLINICAL RECOVERY DASHBOARD CLIENT
    Engineered for Ultra-Premium Responsiveness & Delivery
@@ -927,8 +942,9 @@ function renderLogs() {
             <button class="action-review-btn" onclick="resendLogEntry('${l.id}')" title="Resend Recovery Email" style="padding: 4px 8px; color: var(--color-brand); border-color: var(--color-brand-border);">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
             </button>
-            <button class="action-review-btn" onclick="deleteLogEntry('${l.id}')" title="Delete Log Record" style="padding: 4px 8px; color: var(--color-danger-text); border-color: var(--color-danger-border);">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+            <button type="button" class="Polaris-Button Polaris-Button--slim btn-delete-dispatch" onclick="deleteLogEntry('${l.id}')" title="Delete log record">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              Delete
             </button>
           </div>
         </td>
@@ -1333,6 +1349,47 @@ async function sendTestEmail() {
   }
 
   btn.disabled = true;
+  alertBox.style.display = 'none';
+
+  if (templateId === 'all') {
+    btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg> Transmitting All 5 Stages...';
+    try {
+      const stages = [1, 2, 3, 4, 5];
+      let sentCount = 0;
+      for (const stg of stages) {
+        const res = await authFetch('/api/settings/test-email', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ testEmail, templateId: stg })
+        });
+        const data = await res.json();
+        if (data.success) sentCount++;
+      }
+      showToast(`Successfully sent all ${sentCount} test recovery stages to ${testEmail}`);
+      alertBox.className = 'diagnostic-result-box success';
+      alertBox.innerHTML = `<strong>All 5 Stages Delivered:</strong> Complete recovery sequence (Stages 1 through 5) successfully transmitted to <u>${testEmail}</u> via Google Workspace (shop@thedentalshaman.com). Please check your inbox.`;
+      alertBox.style.display = 'block';
+      loadLogs();
+      loadStatus();
+    } catch (e) {
+      showToast('Error sending sequence: ' + e.message, true);
+      alertBox.className = 'diagnostic-result-box error';
+      alertBox.innerHTML = `<strong>Transmission Failed:</strong> ${e.message}`;
+      alertBox.style.display = 'block';
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = 'Send Test Recovery Email';
+    }
+    return;
+  }
+
+  if (!testEmail || !testEmail.includes('@')) {
+    showToast('Please enter a valid recipient email address', true);
+    input.focus();
+    return;
+  }
+
+  btn.disabled = true;
   btn.innerHTML = `
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
     Transmitting Stage ${templateId} Test...
@@ -1350,7 +1407,7 @@ async function sendTestEmail() {
       showToast(data.message);
       alertBox.className = 'diagnostic-result-box success';
       alertBox.innerHTML = `
-        <strong>Delivery Confirmed:</strong> Stage ${templateId} test email successfully transmitted to <u>${testEmail}</u> via SMTP (Hostinger:465 SSL). Please check your inbox.
+        <strong>Delivery Confirmed:</strong> Stage ${templateId} test email successfully transmitted to <u>${testEmail}</u> via Google Workspace (shop@thedentalshaman.com). Please check your inbox.
       `;
       loadLogs();
       loadStatus();

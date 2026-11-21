@@ -5,6 +5,7 @@ services:
     plan: free
     buildCommand: npm install
     startCommand: node server.js
+    healthCheckPath: /healthz
     envVars:
       - key: NODE_ENV
         value: production
@@ -12,14 +13,18 @@ services:
         value: shop.thedentalshaman.com
       - key: SHOPIFY_MYSHOPIFY_DOMAIN
         value: myjrue-ku.myshopify.com
+      - key: SHOPIFY_ADMIN_ACCESS_TOKEN
+        sync: false
       - key: DEFAULT_FROM_NAME
         value: Dr. Marc Mortiboys | The Dental Shaman
       - key: DEFAULT_FROM_EMAIL
         value: shop@thedentalshaman.com
       - key: DEFAULT_REPLY_TO
         value: shop@thedentalshaman.com
+      - key: EMAIL_PROVIDER
+        value: google_workspace
       - key: SMTP_HOST
-        value: smtp.hostinger.com
+        value: smtp.gmail.com
       - key: SMTP_PORT
         value: "465"
       - key: SMTP_SECURE
@@ -27,6 +32,10 @@ services:
       - key: SMTP_USER
         value: shop@thedentalshaman.com
       - key: SMTP_PASS
-        value: mh1i-liei-n0u1-qa37
+        sync: false
       - key: MASTER_ACCESS_CODE
         value: SHAMAN-PRO-9842
+      - key: RESEND_API_KEY
+        sync: false
+      - key: GITHUB_TOKEN
+        sync: false

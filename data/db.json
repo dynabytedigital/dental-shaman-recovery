@@ -89,13 +89,13 @@
     "senderName": "Dr. Marc Mortiboys | The Dental Shaman",
     "senderEmail": "shop@thedentalshaman.com",
     "replyTo": "shop@thedentalshaman.com",
-    "emailService": "smtp",
+    "emailService": "google_workspace",
     "smtp": {
-      "host": "smtp.hostinger.com",
+      "host": "smtp.gmail.com",
       "port": 465,
       "secure": true,
       "user": "shop@thedentalshaman.com",
-      "pass": "mh1i-liei-n0u1-qa37"
+      "pass": ""
     },
     "apiKey": "",
     "templatesConfig": [
