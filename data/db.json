@@ -73,6 +73,32 @@
   },
   "emailLogs": [
     {
+      "id": "log_1795299294566_2vsr2",
+      "sentAt": "2026-11-21T22:14:54.566Z",
+      "checkoutId": 48676227219785,
+      "customerEmail": "mikaylas988@gmail.com",
+      "customerName": "Mikayla Stafford",
+      "templateId": 1,
+      "templateName": "Stage 1: Cart Saved Check-in",
+      "subject": "Did something go wrong with your order, Mikayla?",
+      "status": "failed",
+      "mode": "sequence",
+      "error": "You have reached your daily email sending quota."
+    },
+    {
+      "id": "log_1795299293249_qas03",
+      "sentAt": "2026-11-21T22:14:53.249Z",
+      "checkoutId": 48776855028041,
+      "customerEmail": "beachpalms1@gmail.com",
+      "customerName": "Marie-Louise Leuenberger",
+      "templateId": 1,
+      "templateName": "Stage 1: Cart Saved Check-in",
+      "subject": "Did something go wrong with your order, Marie-Louise?",
+      "status": "failed",
+      "mode": "sequence",
+      "error": "You have reached your daily email sending quota."
+    },
+    {
       "id": "log_1795299288460_29r6n",
       "sentAt": "2026-11-21T22:14:48.460Z",
       "checkoutId": 48676220535113,
