@@ -8,6 +8,7 @@ const fs = require('fs');
 const shopifyClient = require('./shopifyClient');
 const emailService = require('./emailService');
 const automationEngine = require('./automationEngine');
+const trackingEngine = require('./trackingEngine');
 const db = require('./database');
 
 const app = express();
@@ -124,6 +125,29 @@ const serveIndexHtml = (req, res) => {
 app.get('/', serveIndexHtml);
 app.get('/index.html', serveIndexHtml);
 
+/* ========================================================
+   CLICK & OPEN ATTRIBUTION GATEWAYS (PUBLIC)
+======================================================== */
+// Public Click Tracking & Cart Redirect Gateway
+app.get('/t/c/:dispatchId', (req, res) => {
+  try {
+    const destinationUrl = trackingEngine.handleClick(req.params.dispatchId, req.query, req);
+    res.redirect(302, destinationUrl);
+  } catch (err) {
+    console.error('[TrackingEngine] Click redirect error:', err.message);
+    res.redirect(302, 'https://shop.thedentalshaman.com');
+  }
+});
+
+// Public Open Tracking 1x1 Pixel
+app.get('/t/o/:dispatchId.png', (req, res) => {
+  try {
+    trackingEngine.handleOpen(req.params.dispatchId, req, res);
+  } catch (err) {
+    res.status(200).end();
+  }
+});
+
 // Serve static frontend
 app.use(express.static(path.join(__dirname, 'public')));
 
@@ -223,12 +247,14 @@ app.get('/api/status', async (req, res) => {
       connected: shopResult.success,
       shop: shopResult.shop || { name: 'The Dental Shaman', domain: 'shop.thedentalshaman.com' },
       automation: automationStatus,
+      tracking: trackingEngine.getTrackingStats(),
       metrics: {
         totalCheckoutsCount: totalSendsCount,
         totalSendsCount: totalSendsCount,
         uncompletedCount: uncompletedCheckouts.length,
         recoverableTotalFormatted: '£' + recoverableTotal.toFixed(2),
-        totalEmailsSent: sentCount
+        totalEmailsSent: sentCount,
+        tracking: trackingEngine.getTrackingStats()
       }
     });
   } catch (error) {
@@ -242,10 +268,19 @@ app.get('/api/checkouts', async (req, res) => {
     const checkouts = await shopifyClient.getAbandonedCheckouts({ limit: 100 });
     const settings = db.getSettings();
 
+    const conversions = db.getConversions() || [];
+
     const enriched = checkouts.map(c => {
       const history = db.getAllSentForCheckout(c.id);
       const lastSent = history.length > 0 ? history[0] : null;
       const sequence = db.getCustomerSequence(c.id);
+      const conversion = conversions.find(conv => 
+        String(conv.checkoutId) === String(c.id) || 
+        (c.email && conv.customerEmail && conv.customerEmail.toLowerCase() === c.email.toLowerCase())
+      ) || null;
+
+      const hasClicked = history.some(h => h.clicked) || Boolean(sequence?.clicked);
+      const hasOpened = history.some(h => h.opened) || Boolean(sequence?.opened);
 
       const enabledStages = [...(settings.templatesConfig || [])]
         .filter(t => t.enabled)
@@ -259,6 +294,9 @@ app.get('/api/checkouts', async (req, res) => {
         lastTemplateSent: lastSent ? lastSent.templateName : null,
         recommendedTemplateId: nextUnsentStage ? nextUnsentStage.id : 1,
         sequence,
+        conversion,
+        hasClicked,
+        hasOpened,
         history
       };
     });
@@ -304,7 +342,7 @@ app.post('/api/webhooks/checkouts', async (req, res) => {
   }
 });
 
-// Shopify Webhook: Orders Create (Conversions)
+// Shopify Webhook: Orders Create (Conversions & Immediate Sequence Halting)
 app.post('/api/webhooks/orders', (req, res) => {
   try {
     const order = req.body;
@@ -312,10 +350,45 @@ app.post('/api/webhooks/orders', (req, res) => {
 
     console.log(`[Shopify Webhook] Order placed: ${order.name || order.id} by ${order.email}`);
     
-    const checkoutId = order.checkout_id;
-    const email = order.email;
+    const checkoutId = order.checkout_id ? String(order.checkout_id) : null;
+    const email = order.email ? order.email.toLowerCase().trim() : '';
+    const orderNumber = order.name || `#${order.order_number || order.id}`;
+    const orderRevenue = parseFloat(order.total_price || 0);
 
+    let attributed = null;
     let stoppedCount = 0;
+
+    // Check matching dispatches for conversion attribution
+    const dispatches = (db.getLogs() || []).filter(d => d.status === 'sent');
+    const matchingDispatch = dispatches.find(d => {
+      const emailMatch = d.customerEmail && d.customerEmail.toLowerCase().trim() === email;
+      const checkoutMatch = checkoutId && d.checkoutId && String(d.checkoutId) === checkoutId;
+      return checkoutMatch || emailMatch;
+    });
+
+    if (matchingDispatch) {
+      const hasClicked = Boolean(matchingDispatch.clicked);
+      attributed = db.addConversion({
+        orderId: order.id,
+        orderNumber,
+        orderCreatedAt: order.created_at || new Date().toISOString(),
+        customerEmail: email,
+        customerName: `${order.customer?.first_name || ''} ${order.customer?.last_name || ''}`.trim() || matchingDispatch.customerName,
+        totalPrice: orderRevenue,
+        currency: order.currency || 'GBP',
+        dispatchId: matchingDispatch.id,
+        checkoutId: checkoutId || matchingDispatch.checkoutId,
+        stage: matchingDispatch.templateId || 1,
+        clickProven: hasClicked,
+        proofReason: hasClicked 
+          ? `Customer clicked recovery email and completed order ${orderNumber}`
+          : `Recovery email touchpoint converted on order ${orderNumber}`,
+        confidence: hasClicked ? 'verified' : 'high'
+      });
+      console.log(`[Shopify Webhook] Attributed conversion: Order ${orderNumber} (${email}) won back £${orderRevenue}!`);
+    }
+
+    // Stop active sequence so customer never receives another recovery email
     if (checkoutId) {
       if (db.getCustomerSequence(checkoutId)?.active) {
         db.stopCustomerSequence(checkoutId);
@@ -332,7 +405,7 @@ app.post('/api/webhooks/orders', (req, res) => {
       }
     }
 
-    res.status(200).json({ received: true, action: 'order_processed', stoppedCount });
+    res.status(200).json({ received: true, action: 'order_processed', attributed, stoppedCount });
   } catch (err) {
     console.error('[Shopify Webhook orders] Error:', err.message);
     res.status(200).json({ received: false, error: err.message });
@@ -807,6 +880,27 @@ app.put('/api/templates/:id', (req, res) => {
     res.json({ success: true });
   } catch (error) {
     res.status(500).json({ error: error.message });
+  }
+});
+
+// 12. Conversion Attribution & Telemetry API
+app.post('/api/tracking/sync-conversions', async (req, res) => {
+  try {
+    const auditResult = await trackingEngine.syncAndAuditConversions();
+    res.json({ success: true, ...auditResult });
+  } catch (error) {
+    console.error('Conversion audit failure:', error);
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+app.get('/api/tracking/stats', (req, res) => {
+  try {
+    const stats = trackingEngine.getTrackingStats();
+    const conversions = db.getConversions();
+    res.json({ success: true, stats, conversions });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
   }
 });
 

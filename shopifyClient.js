@@ -348,6 +348,25 @@ class ShopifyClient {
     const list = await this.getAbandonedCheckouts({ limit: 100 });
     return list.find(c => String(c.id) === String(id));
   }
+
+  /**
+   * Fetches recent Shopify orders for conversion attribution analysis
+   */
+  async getRecentOrders(sinceDate = null) {
+    try {
+      const defaultSince = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
+      const minDate = sinceDate || defaultSince;
+      const url = `${this.getBaseUrl()}/orders.json?status=any&created_at_min=${encodeURIComponent(minDate)}&limit=250`;
+      const res = await axios.get(url, {
+        headers: this.getHeaders(),
+        timeout: 15000
+      });
+      return res.data?.orders || [];
+    } catch (e) {
+      console.error('[ShopifyClient] Failed to fetch recent orders:', e.message);
+      return [];
+    }
+  }
 }
 
 module.exports = new ShopifyClient();

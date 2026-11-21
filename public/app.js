@@ -250,6 +250,24 @@ async function loadStatus() {
     }
 
     if (data.metrics) {
+      const tracking = data.tracking || data.metrics.tracking || {};
+      
+      const elRevenue = document.getElementById('metricRecoveredRevenue');
+      const elConvRate = document.getElementById('metricConversionRate');
+      const elConvOrders = document.getElementById('metricConvertedOrders');
+      const elOpenRate = document.getElementById('metricOpenRate');
+      const elTotalOpens = document.getElementById('metricTotalOpens');
+      const elClickRate = document.getElementById('metricClickRate');
+      const elTotalClicks = document.getElementById('metricTotalClicks');
+
+      if (elRevenue) elRevenue.innerText = '£' + (tracking.recoveredRevenue !== undefined ? parseFloat(tracking.recoveredRevenue).toFixed(2) : '0.00');
+      if (elConvRate) elConvRate.innerText = (tracking.conversionRate !== undefined ? tracking.conversionRate : 0) + '%';
+      if (elConvOrders) elConvOrders.innerText = `${tracking.totalConverted || 0} orders converted`;
+      if (elOpenRate) elOpenRate.innerText = (tracking.openRate !== undefined ? tracking.openRate : 0) + '%';
+      if (elTotalOpens) elTotalOpens.innerText = `${tracking.totalOpened || 0} opens recorded`;
+      if (elClickRate) elClickRate.innerText = (tracking.clickRate !== undefined ? tracking.clickRate : 0) + '%';
+      if (elTotalClicks) elTotalClicks.innerText = `${tracking.totalClicked || 0} clicks into cart`;
+
       const uncompleted = document.getElementById('metricUncompletedCount');
       const pipeline = document.getElementById('metricRecoverableTotal');
       const total = document.getElementById('metricTotalCheckouts');
@@ -323,13 +341,28 @@ function cleanProductTitle(title) {
 }
 
 function getStageBadge(c) {
+  if (c.conversion) {
+    return `
+      <span class="status-pill converted" style="font-weight: 700; background: #e6f4ea; color: #137333; border: 1px solid #ceead6;"><span class="dot"></span> Converted (${c.conversion.orderNumber || 'Order'})</span>
+      <div class="cell-subtext" style="color: #137333; font-weight: 600;">Won back £${parseFloat(c.conversion.totalPrice || 0).toFixed(2)}</div>
+    `;
+  }
+
   const nextStage = c.recommendedTemplateId || 1;
   const ageLabel = c.ageHours < 24 ? `${c.ageHours}h ago` : `${Math.round(c.ageHours / 24)}d ago`;
+
+  let extraTelemetry = '';
+  if (c.hasClicked) {
+    extraTelemetry = `<div class="cell-subtext" style="color: var(--color-brand); font-weight: 600;">&bull; Clicked recovery link</div>`;
+  } else if (c.hasOpened) {
+    extraTelemetry = `<div class="cell-subtext" style="color: var(--color-success);">&bull; Opened email</div>`;
+  }
 
   if (c.sequence && c.sequence.active) {
     return `
       <span class="stage-pill s2">Stage ${nextStage} Queued</span>
       <div class="cell-subtext">Cart age: ${ageLabel}</div>
+      ${extraTelemetry}
     `;
   }
 
@@ -337,6 +370,7 @@ function getStageBadge(c) {
     return `
       <span class="stage-pill s${Math.min(5, c.sentCount)}">Stage ${c.sentCount} Sent</span>
       <div class="cell-subtext">Next: Stage ${nextStage} &bull; ${ageLabel}</div>
+      ${extraTelemetry}
     `;
   }
 
@@ -922,6 +956,9 @@ function renderLogs() {
 
     if (logActiveFilter === 'sent') return l.status === 'sent';
     if (logActiveFilter === 'failed') return l.status === 'failed';
+    if (logActiveFilter === 'opened') return Boolean(l.opened);
+    if (logActiveFilter === 'clicked') return Boolean(l.clicked);
+    if (logActiveFilter === 'converted') return Boolean(l.converted);
     if (logActiveFilter === 'auto') return l.mode === 'auto' || l.mode === 'automatic';
     if (logActiveFilter === 'manual') return l.mode === 'manual' || l.mode === 'manual-resend';
 
@@ -929,7 +966,7 @@ function renderLogs() {
   });
 
   if (filtered.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; padding: 32px; color: var(--color-text-muted);">No matching log entries found.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="9" style="text-align: center; padding: 32px; color: var(--color-text-muted);">No matching log entries found.</td></tr>`;
     return;
   }
 
@@ -939,10 +976,22 @@ function renderLogs() {
       ? `<span class="status-pill converted"><span class="dot"></span> Delivered</span>` 
       : `<span class="status-pill failed"><span class="dot"></span> Failed</span>`;
 
+    const openedHtml = l.opened 
+      ? `<span class="status-pill converted" style="font-size:11px; padding:2px 6px;" title="Opened at ${l.firstOpenedAt || ''}"><span class="dot"></span> Opened${l.openCount > 1 ? ` (${l.openCount}x)` : ''}</span>`
+      : `<span style="color:var(--color-text-muted); font-size:11px;">Unopened</span>`;
+
+    const clickedHtml = l.clicked 
+      ? `<span class="status-pill s2" style="font-size:11px; padding:2px 6px;" title="Clicked at ${l.firstClickedAt || ''}"><span class="dot"></span> Clicked${l.clickCount > 1 ? ` (${l.clickCount}x)` : ''}</span>`
+      : `<span style="color:var(--color-text-muted); font-size:11px;">—</span>`;
+
+    const convHtml = l.converted 
+      ? `<span class="status-pill converted" style="font-size:11px; font-weight:700; background:#e6f4ea; color:#137333; border:1px solid #ceead6;" title="${l.proofReason || 'Converted order'}"><span class="dot"></span> ${l.orderNumber || 'Order'} (${l.orderRevenue ? `£${parseFloat(l.orderRevenue).toFixed(2)}` : 'Won Back'})</span>`
+      : `<span style="color:var(--color-text-muted); font-size:11px;">—</span>`;
+
     return `
       <tr>
         <td class="col-log-time" style="font-size: 12px; color: var(--color-text-muted); white-space: nowrap;">
-          ${new Date(l.sentAt).toLocaleString()}
+          ${new Date(l.sentAt || l.timestamp).toLocaleString()}
         </td>
         <td class="col-log-recipient">
           <div style="font-weight: 600; color: var(--color-text-title); word-break: break-all;">${l.customerEmail}</div>
@@ -954,8 +1003,14 @@ function renderLogs() {
         <td class="col-log-subject" style="font-size: 12.5px; color: var(--color-text-body); line-height: 1.35;">
           ${l.subject}
         </td>
-        <td class="col-log-mode">
-          <span class="kpi-chip" style="text-transform: capitalize;">${l.mode || 'auto'}</span>
+        <td class="col-log-opened" style="white-space: nowrap;">
+          ${openedHtml}
+        </td>
+        <td class="col-log-clicked" style="white-space: nowrap;">
+          ${clickedHtml}
+        </td>
+        <td class="col-log-conversion" style="white-space: nowrap;">
+          ${convHtml}
         </td>
         <td class="col-log-status">
           ${statusPill}
@@ -1060,6 +1115,34 @@ async function deleteCurrentLogFromModal() {
   if (!logId) return;
   closeLogModal();
   await deleteLogEntry(logId);
+}
+
+async function syncConversionsAudit(btn) {
+  const origText = btn ? btn.innerHTML : '';
+  if (btn) {
+    btn.disabled = true;
+    btn.innerHTML = `<span class="spinner" style="display:inline-block; width:12px; height:12px; border:2px solid #ccc; border-top-color:var(--color-brand); border-radius:50%; animation:spin 0.6s linear infinite; vertical-align:middle; margin-right:4px;"></span> Auditing...`;
+  }
+
+  try {
+    const res = await authFetch('/api/tracking/sync-conversions', { method: 'POST' });
+    const data = await res.json();
+    if (data.success) {
+      const matchCount = data.attributedConversions ? data.attributedConversions.length : 0;
+      const wonBack = data.attributedConversions ? data.attributedConversions.reduce((sum, c) => sum + parseFloat(c.totalPrice || 0), 0) : 0;
+      showToast(`Conversion audit complete: ${matchCount} conversions attributed (£${wonBack.toFixed(2)} won back)`);
+      await Promise.all([loadStatus(), loadLogs(), loadCheckouts()]);
+    } else {
+      showToast(`Audit failed: ${data.error || 'Unknown error'}`, true);
+    }
+  } catch (e) {
+    showToast(`Error running audit: ${e.message}`, true);
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.innerHTML = origText;
+    }
+  }
 }
 
 async function clearAllLogs() {

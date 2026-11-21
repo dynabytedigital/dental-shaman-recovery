@@ -4,6 +4,7 @@ const path = require('path');
 const axios = require('axios');
 const db = require('./database');
 const shopifyClient = require('./shopifyClient');
+const trackingEngine = require('./trackingEngine');
 
 class EmailService {
   constructor() {
@@ -230,6 +231,15 @@ class EmailService {
 
     try {
       let messageId = null;
+      const dispatchId = 'log_' + Date.now() + '_' + Math.random().toString(36).substring(2, 7);
+
+      // Determine discount code for stage (Stages 3, 4, 5 include Marc11)
+      const stageNum = Number(templateId) || 1;
+      const stageDiscount = stageNum >= 3 ? 'Marc11' : '';
+
+      // Wrap email HTML with click attribution redirect gateways and inject open tracking pixel
+      const trackedHtml = trackingEngine.wrapEmailHtmlWithTracking(html, dispatchId, stageDiscount);
+      const emailHtmlToSend = trackingEngine.injectOpenTrackingPixel(trackedHtml, dispatchId);
 
       const resendApiKey = settings.apiKey || process.env.RESEND_API_KEY;
       const isResendExplicit = settings.emailService === 'resend';
@@ -243,7 +253,7 @@ class EmailService {
             to: [to],
             reply_to: replyTo,
             subject,
-            html
+            html: emailHtmlToSend
           },
           {
             headers: {
@@ -264,7 +274,7 @@ class EmailService {
             from: { email: fromEmail, name: fromName },
             reply_to: { email: replyTo },
             subject,
-            content: [{ type: 'text/html', value: html }]
+            content: [{ type: 'text/html', value: emailHtmlToSend }]
           },
           {
             headers: {
@@ -284,7 +294,7 @@ class EmailService {
             to,
             replyTo,
             subject,
-            html
+            html: emailHtmlToSend
           });
           messageId = info.messageId;
         } catch (smtpErr) {
@@ -298,7 +308,7 @@ class EmailService {
                 to: [to],
                 reply_to: replyTo,
                 subject,
-                html
+                html: emailHtmlToSend
               },
               {
                 headers: {
@@ -315,8 +325,9 @@ class EmailService {
         }
       }
 
-      // Log success
+      // Log success with telemetry markers
       const logEntry = db.addLog({
+        id: dispatchId,
         checkoutId: checkoutId || null,
         customerEmail: to,
         customerName,
@@ -325,7 +336,10 @@ class EmailService {
         subject,
         status: 'sent',
         mode,
-        messageId
+        messageId,
+        opened: false,
+        clicked: false,
+        converted: false
       });
 
       return { success: true, logEntry };
@@ -341,6 +355,7 @@ class EmailService {
 
       console.error(`Failed to send email to ${to}:`, friendlyErrMsg);
       db.addLog({
+        id: dispatchId,
         checkoutId: checkoutId || null,
         customerEmail: to,
         customerName,

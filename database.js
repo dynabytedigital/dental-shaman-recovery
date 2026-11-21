@@ -76,7 +76,10 @@ const DEFAULT_DB = {
     ]
   },
   emailLogs: [],
-  suppressions: []
+  suppressions: [],
+  clicks: [],
+  opens: [],
+  conversions: []
 };
 
 class Database {
@@ -85,6 +88,9 @@ class Database {
     if (!this.data.users) this.data.users = [];
     if (!this.data.sessions) this.data.sessions = {};
     if (!this.data.customerSequences) this.data.customerSequences = {};
+    if (!this.data.clicks) this.data.clicks = [];
+    if (!this.data.opens) this.data.opens = [];
+    if (!this.data.conversions) this.data.conversions = [];
     if (!this.data.masterAccessCode) this.data.masterAccessCode = MASTER_ACCESS_CODE;
 
     // Ensure master admin user exists in users table
@@ -397,6 +403,136 @@ class Database {
       return this.data.customerSequences[String(checkoutId)];
     }
     return null;
+  }
+
+  // --- Telemetry & Attribution Tracking ---
+  addClick(clickData) {
+    if (!this.data.clicks) this.data.clicks = [];
+    const click = {
+      id: 'clk_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6),
+      timestamp: new Date().toISOString(),
+      ...clickData
+    };
+    this.data.clicks.unshift(click);
+    if (this.data.clicks.length > 5000) this.data.clicks = this.data.clicks.slice(0, 5000);
+
+    // Update matching dispatch log
+    if (clickData.dispatchId && this.data.emailLogs) {
+      const log = this.data.emailLogs.find(l => String(l.id) === String(clickData.dispatchId));
+      if (log) {
+        log.clicked = true;
+        log.clickCount = (log.clickCount || 0) + 1;
+        if (!log.firstClickedAt) log.firstClickedAt = click.timestamp;
+        log.lastClickedAt = click.timestamp;
+      }
+    }
+
+    // Update matching customer sequence
+    if (clickData.checkoutId && this.data.customerSequences?.[String(clickData.checkoutId)]) {
+      const seq = this.data.customerSequences[String(clickData.checkoutId)];
+      seq.clicked = true;
+      seq.lastClickedAt = click.timestamp;
+      seq.clickCount = (seq.clickCount || 0) + 1;
+    }
+
+    this.save();
+    return click;
+  }
+
+  getClicks(dispatchId = null) {
+    if (dispatchId) {
+      return (this.data.clicks || []).filter(c => String(c.dispatchId) === String(dispatchId));
+    }
+    return this.data.clicks || [];
+  }
+
+  addOpen(openData) {
+    if (!this.data.opens) this.data.opens = [];
+    const open = {
+      id: 'opn_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6),
+      timestamp: new Date().toISOString(),
+      ...openData
+    };
+    this.data.opens.unshift(open);
+    if (this.data.opens.length > 5000) this.data.opens = this.data.opens.slice(0, 5000);
+
+    // Update matching dispatch log
+    if (openData.dispatchId && this.data.emailLogs) {
+      const log = this.data.emailLogs.find(l => String(l.id) === String(openData.dispatchId));
+      if (log) {
+        log.opened = true;
+        log.openCount = (log.openCount || 0) + 1;
+        if (!log.firstOpenedAt) log.firstOpenedAt = open.timestamp;
+        log.lastOpenedAt = open.timestamp;
+      }
+    }
+
+    // Update matching customer sequence
+    if (openData.checkoutId && this.data.customerSequences?.[String(openData.checkoutId)]) {
+      const seq = this.data.customerSequences[String(openData.checkoutId)];
+      seq.opened = true;
+      seq.lastOpenedAt = open.timestamp;
+      seq.openCount = (seq.openCount || 0) + 1;
+    }
+
+    this.save();
+    return open;
+  }
+
+  getOpens(dispatchId = null) {
+    if (dispatchId) {
+      return (this.data.opens || []).filter(o => String(o.dispatchId) === String(dispatchId));
+    }
+    return this.data.opens || [];
+  }
+
+  addConversion(convData) {
+    if (!this.data.conversions) this.data.conversions = [];
+    const existing = this.data.conversions.find(c => String(c.orderId) === String(convData.orderId));
+    if (existing) {
+      Object.assign(existing, convData);
+      this.save();
+      return existing;
+    }
+
+    const conversion = {
+      id: 'conv_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6),
+      verifiedAt: new Date().toISOString(),
+      ...convData
+    };
+    this.data.conversions.unshift(conversion);
+
+    // Link back to dispatch log
+    if (convData.dispatchId && this.data.emailLogs) {
+      const log = this.data.emailLogs.find(l => String(l.id) === String(convData.dispatchId));
+      if (log) {
+        log.converted = true;
+        log.orderId = convData.orderId;
+        log.orderNumber = convData.orderNumber;
+        log.orderRevenue = convData.totalPrice;
+        log.convertedAt = convData.orderCreatedAt;
+        log.proofReason = convData.proofReason;
+      }
+    }
+
+    // Link to customer sequence and STOP further sequence emails so converted customer is never emailed
+    const checkoutId = convData.checkoutId;
+    if (checkoutId && this.data.customerSequences?.[String(checkoutId)]) {
+      const seq = this.data.customerSequences[String(checkoutId)];
+      seq.converted = true;
+      seq.orderNumber = convData.orderNumber;
+      seq.orderRevenue = convData.totalPrice;
+      seq.convertedAt = convData.orderCreatedAt;
+      seq.active = false;
+      seq.stoppedAt = new Date().toISOString();
+    }
+
+    this.save();
+    return conversion;
+  }
+
+  getConversions() {
+    return this.data.conversions || [];
   }
 }
 
