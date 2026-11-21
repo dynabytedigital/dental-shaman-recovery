@@ -73,6 +73,19 @@
   },
   "emailLogs": [
     {
+      "id": "log_1795299189813_48ujt",
+      "sentAt": "2026-11-21T22:13:09.813Z",
+      "checkoutId": "test_checkout_1795299183687",
+      "customerEmail": "devnayem30@gmail.com",
+      "customerName": "Test Recipient",
+      "templateId": 1,
+      "templateName": "Stage 1: Cart Saved Check-in",
+      "subject": "[Test Stage 1] Did something go wrong with your order, Dr. Marc?",
+      "status": "failed",
+      "mode": "manual",
+      "error": "You have reached your daily email sending quota."
+    },
+    {
       "id": "log_1795299183434_jt2i4",
       "sentAt": "2026-11-21T22:13:03.434Z",
       "checkoutId": "test_checkout_1795299177291",
