@@ -1393,5 +1393,8 @@
       "deactivatedReason": "historical_reset"
     }
   },
-  "suppressions": []
+  "suppressions": [],
+  "clicks": [],
+  "opens": [],
+  "conversions": []
 }
