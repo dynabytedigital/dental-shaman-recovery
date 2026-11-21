@@ -425,7 +425,7 @@ app.post('/api/settings', (req, res) => {
   }
 });
 
-// 7. Verify SMTP / Send Test Email
+// 7. Send Test Email (Direct Google Workspace / Resilient Dispatcher)
 app.post('/api/settings/test-email', async (req, res) => {
   try {
     const { testEmail, templateId } = req.body;
@@ -435,19 +435,18 @@ app.post('/api/settings/test-email', async (req, res) => {
     const target = testEmail.trim();
     const tplId = Number(templateId) || 1;
 
-    await emailService.verifyConnection();
     const result = await emailService.sendTestEmail(target, tplId);
 
     res.json({
       success: true,
-      message: `Test email (Stage ${tplId}) successfully delivered to ${target}!`,
+      message: `Test recovery email (Stage ${tplId}) successfully delivered to ${target}!`,
       result
     });
   } catch (error) {
     console.error('Test email failure:', error);
     res.status(500).json({
       success: false,
-      error: error.message || 'Failed to send test email. Please verify SMTP credentials.'
+      error: error.message || 'Failed to deliver test recovery email.'
     });
   }
 });

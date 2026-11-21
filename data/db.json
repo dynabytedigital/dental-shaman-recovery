@@ -71,7 +71,21 @@
       }
     ]
   },
-  "emailLogs": [],
+  "emailLogs": [
+    {
+      "id": "log_1795262434404_u5pfm",
+      "sentAt": "2026-11-21T12:00:34.404Z",
+      "checkoutId": "test_checkout_1795262431801",
+      "customerEmail": "devnayem30@gmail.com",
+      "customerName": "Test Recipient",
+      "templateId": 1,
+      "templateName": "Stage 1: Cart Saved Check-in",
+      "subject": "[Test Stage 1] Did something go wrong with your order, Dr. Marc?",
+      "status": "sent",
+      "mode": "manual",
+      "messageId": "<f9316168-9cb1-9e30-6164-356d8e05c4b7@thedentalshaman.com>"
+    }
+  ],
   "customerSequences": {},
   "suppressions": []
 }
