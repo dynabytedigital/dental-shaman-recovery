@@ -73,6 +73,32 @@
   },
   "emailLogs": [
     {
+      "id": "log_1795262663075_j0gel",
+      "sentAt": "2026-11-21T12:04:23.075Z",
+      "checkoutId": 49056828031305,
+      "customerEmail": "info@thedentalshaman.com",
+      "customerName": "Marc Shaman",
+      "templateId": 5,
+      "templateName": "Stage 5: Final Notice & Cart Expiration",
+      "subject": "Final Notice: We are releasing your reserved cart soon",
+      "status": "sent",
+      "mode": "auto",
+      "messageId": "01a1fdfe-4962-7687-82a5-65bec66340c4"
+    },
+    {
+      "id": "log_1795262661488_n9cmo",
+      "sentAt": "2026-11-21T12:04:21.488Z",
+      "checkoutId": "test_checkout_1795262655357",
+      "customerEmail": "devnayem30@gmail.com",
+      "customerName": "Test Recipient",
+      "templateId": 2,
+      "templateName": "Stage 2: Dr. Marc's Story & Clinical Ozone",
+      "subject": "[Test Stage 2] A note from Dr. Marc Mortiboys (BDS): The truth about flossing & ozone care",
+      "status": "sent",
+      "mode": "manual",
+      "messageId": "01a1fdfe-4330-78d5-bc81-4393d9f12f56"
+    },
+    {
       "id": "log_1795262656942_mrspf",
       "sentAt": "2026-11-21T12:04:16.942Z",
       "checkoutId": 49097377349961,
