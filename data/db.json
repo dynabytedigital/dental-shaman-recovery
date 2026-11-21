@@ -73,6 +73,19 @@
   },
   "emailLogs": [
     {
+      "id": "log_1795298592387_no1a8",
+      "sentAt": "2026-11-21T22:03:12.387Z",
+      "checkoutId": 48943465660745,
+      "customerEmail": "meganirenedennis1994@gmail.com",
+      "customerName": "megan Dennis",
+      "templateId": 1,
+      "templateName": "Stage 1: Cart Saved Check-in",
+      "subject": "Did something go wrong with your order, megan?",
+      "status": "sent",
+      "mode": "sequence",
+      "messageId": "01a20022-8641-7e5d-8f6b-50df0a0004ca"
+    },
+    {
       "id": "log_1795298586235_wdfky",
       "sentAt": "2026-11-21T22:03:06.235Z",
       "checkoutId": 48955838726473,
