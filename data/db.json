@@ -73,6 +73,19 @@
   },
   "emailLogs": [
     {
+      "id": "log_1795293455530_ogkxc",
+      "sentAt": "2026-11-21T20:37:35.530Z",
+      "checkoutId": 49189075321161,
+      "customerEmail": "Pippamurray@sky.com",
+      "customerName": "Valued Customer",
+      "templateId": 1,
+      "templateName": "Stage 1: Cart Saved Check-in",
+      "subject": "Did something go wrong with your order, Valued Customer?",
+      "status": "sent",
+      "mode": "auto",
+      "messageId": "01a1ffd4-2463-702f-a6e6-216e165621b8"
+    },
+    {
       "id": "log_1795262705990_ne5kp",
       "sentAt": "2026-11-21T12:05:05.990Z",
       "checkoutId": 48955838726473,
