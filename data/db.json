@@ -73,19 +73,6 @@
   },
   "emailLogs": [
     {
-      "id": "log_1795301538060_4d5he",
-      "sentAt": "2026-11-21T22:52:18.060Z",
-      "checkoutId": 9988776655,
-      "customerEmail": "dev930@gmail.com",
-      "customerName": "Test Customer",
-      "templateId": 1,
-      "templateName": "Stage 1: Cart Saved Check-in (24h Reserved)",
-      "subject": "Test Customer, did something go wrong with your order?",
-      "status": "sent",
-      "mode": "test",
-      "messageId": "<dd61080c-15a9-18de-b9ba-f58ac2381ac3@thedentalshaman.com>"
-    },
-    {
       "id": "log_1795298647511_wlh3p",
       "sentAt": "2026-11-21T22:04:07.511Z",
       "checkoutId": 48832404816201,
