@@ -1395,6 +1395,14 @@
   },
   "suppressions": [],
   "clicks": [],
-  "opens": [],
+  "opens": [
+    {
+      "id": "opn_1795305346186_k2nw",
+      "timestamp": "2026-11-21T23:55:46.186Z",
+      "dispatchId": "test_dispatch_123",
+      "ip": "103.58.73.129",
+      "userAgent": "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.9818"
+    }
+  ],
   "conversions": []
 }
