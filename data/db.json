@@ -73,6 +73,19 @@
   },
   "emailLogs": [
     {
+      "id": "log_1795298573898_clxn9",
+      "sentAt": "2026-11-21T22:02:53.898Z",
+      "checkoutId": 49039615099209,
+      "customerEmail": "info@thedentalshaman.com",
+      "customerName": "Marc Shaman",
+      "templateId": 1,
+      "templateName": "Stage 1: Cart Saved Check-in",
+      "subject": "Did something go wrong with your order, Marc?",
+      "status": "sent",
+      "mode": "sequence",
+      "messageId": "01a20022-3e13-77ce-ac62-9469deba51dc"
+    },
+    {
       "id": "log_1795298567771_srco0",
       "sentAt": "2026-11-21T22:02:47.771Z",
       "checkoutId": 49040409428297,
