@@ -73,6 +73,19 @@
   },
   "emailLogs": [
     {
+      "id": "log_1795299196157_nruzh",
+      "sentAt": "2026-11-21T22:13:16.157Z",
+      "checkoutId": "test_checkout_1795299190051",
+      "customerEmail": "dev930@gmail.com",
+      "customerName": "Test Recipient",
+      "templateId": 2,
+      "templateName": "Stage 2: Dr. Marc's Story & Clinical Ozone",
+      "subject": "[Test Stage 2] A note from Dr. Marc Mortiboys (BDS): The truth about flossing & ozone care",
+      "status": "failed",
+      "mode": "manual",
+      "error": "You have reached your daily email sending quota."
+    },
+    {
       "id": "log_1795299189813_48ujt",
       "sentAt": "2026-11-21T22:13:09.813Z",
       "checkoutId": "test_checkout_1795299183687",
