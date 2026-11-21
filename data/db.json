@@ -73,6 +73,19 @@
   },
   "emailLogs": [
     {
+      "id": "log_1795298580072_qvcat",
+      "sentAt": "2026-11-21T22:03:00.072Z",
+      "checkoutId": 48979046400329,
+      "customerEmail": "Rozza.french.rf@gmail.com",
+      "customerName": "Rory French",
+      "templateId": 1,
+      "templateName": "Stage 1: Cart Saved Check-in",
+      "subject": "Did something go wrong with your order, Rory?",
+      "status": "sent",
+      "mode": "sequence",
+      "messageId": "01a20022-5621-7238-95d8-d58553d35f56"
+    },
+    {
       "id": "log_1795298573898_clxn9",
       "sentAt": "2026-11-21T22:02:53.898Z",
       "checkoutId": 49039615099209,
