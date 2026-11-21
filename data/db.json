@@ -1397,6 +1397,13 @@
   "clicks": [],
   "opens": [
     {
+      "id": "opn_1795305368731_m826",
+      "timestamp": "2026-11-21T23:56:08.731Z",
+      "dispatchId": "ping",
+      "ip": "103.58.73.129",
+      "userAgent": "Unknown Mail Client"
+    },
+    {
       "id": "opn_1795305346186_k2nw",
       "timestamp": "2026-11-21T23:55:46.186Z",
       "dispatchId": "test_dispatch_123",
