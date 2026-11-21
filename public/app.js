@@ -1520,3 +1520,46 @@ async function toggleAutomation() {
     showToast('Error: ' + e.message, true);
   }
 }
+
+async function triggerTestCheckoutFlow() {
+  const email = prompt('Enter recipient email for the test abandoned checkout flow:', 'devnayem30@gmail.com');
+  if (!email) return;
+
+  const btn = document.getElementById('btnTestCheckoutFlow');
+  if (btn) {
+    btn.disabled = true;
+    btn.innerText = 'Creating & Sending...';
+  }
+
+  showToast('Simulating abandoned checkout and dispatching Stage 1...');
+  try {
+    const res = await authFetch('/api/checkouts/test-checkout', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email })
+    });
+    const data = await res.json();
+    if (data.success) {
+      showToast(`Success! Stage 1 sent to ${email} with product restart link.`);
+      loadCheckouts();
+      loadLogs();
+      loadStatus();
+    } else {
+      showToast('Test failed: ' + (data.error || 'Unknown error'), true);
+    }
+  } catch (err) {
+    showToast('Failed to trigger test checkout: ' + err.message, true);
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.innerHTML = `
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+        Test Checkout Flow
+      `;
+    }
+  }
+}

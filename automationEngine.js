@@ -82,6 +82,45 @@ class AutomationEngine {
    * Starts the 5-stage sequence for a single customer immediately.
    * Sends Stage 1 right away (if not already sent) and schedules Stages 2-5 based on configured timing.
    */
+  /**
+   * Handles an incoming abandoned checkout (e.g. from Shopify Webhook)
+   */
+  async handleNewAbandonedCheckout(checkout) {
+    if (!checkout || !checkout.id || !checkout.email) return null;
+    if (checkout.isCompleted || db.isSuppressed(checkout.email)) return null;
+
+    let seq = db.getCustomerSequence(checkout.id);
+    if (!seq || !seq.active) {
+      seq = db.startCustomerSequence(checkout.id, checkout.email);
+      console.log(`[Automation Engine] Auto-enrolled webhook abandoned checkout ${checkout.id} (${checkout.email}) into recovery sequence.`);
+    }
+
+    const settings = db.getSettings();
+    if (!settings.automationEnabled) {
+      return { enrolled: true, sequence: seq, sent: false, reason: 'Automation paused' };
+    }
+
+    const stage1 = (settings.templatesConfig || []).find(t => t.id === 1 && t.enabled);
+    if (stage1 && !db.hasSentTemplate(checkout.id, 1)) {
+      const ageHours = checkout.ageHours || 0;
+      if (ageHours >= Number(stage1.minAgeHours || 0) || Number(stage1.minAgeHours || 0) <= 0) {
+        console.log(`[Automation Engine] Dispatching Stage 1 to ${checkout.email}`);
+        const rendered = emailService.renderTemplate(1, checkout);
+        const sendResult = await emailService.sendEmail({
+          to: checkout.email,
+          subject: rendered.subject,
+          html: rendered.html,
+          checkoutId: checkout.id,
+          templateId: 1,
+          mode: 'auto',
+          customerName: checkout.fullName
+        });
+        return { enrolled: true, sequence: seq, sent: true, sendResult };
+      }
+    }
+    return { enrolled: true, sequence: seq, sent: false, reason: 'Stage 1 delay pending' };
+  }
+
   async startSequenceForCheckout(checkoutId) {
     const checkout = await shopifyClient.getCheckoutById(checkoutId);
     if (!checkout) {
@@ -199,12 +238,21 @@ class AutomationEngine {
 
       for (const checkout of checkouts) {
         if (checkout.isCompleted) {
+          if (db.getCustomerSequence(checkout.id)?.active) {
+            db.stopCustomerSequence(checkout.id);
+          }
           continue;
         }
 
         if (!checkout.email || db.isSuppressed(checkout.email)) {
           skippedCount++;
           continue;
+        }
+
+        // Auto-enroll new or un-enrolled open checkouts into multi-stage sequence
+        if (!db.getCustomerSequence(checkout.id)) {
+          db.startCustomerSequence(checkout.id, checkout.email);
+          console.log(`[Automation Engine] Auto-enrolled checkout ${checkout.id} (${checkout.email}) into recovery sequence.`);
         }
 
         const lastSent = db.getLastSentForCheckout(checkout.id);

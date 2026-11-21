@@ -148,7 +148,27 @@ class EmailService {
 
     const firstName = checkout.firstName || 'there';
     const fullName = checkout.fullName || 'there';
-    const checkoutUrl = checkout.abandonedCheckoutUrl || 'https://shop.thedentalshaman.com';
+    let checkoutUrl = checkout.abandonedCheckoutUrl;
+    if (!checkoutUrl && checkout.items && checkout.items.length > 0) {
+      const parts = checkout.items
+        .map(it => `${it.variantId || it.id}:${it.quantity || 1}`)
+        .filter(p => p && !p.startsWith(':'))
+        .join(',');
+      if (parts) {
+        checkoutUrl = `https://shop.thedentalshaman.com/cart/${parts}`;
+      }
+    }
+    if (!checkoutUrl) {
+      checkoutUrl = 'https://shop.thedentalshaman.com/cart';
+    }
+    const utmParam = `utm_source=recovery_engine&utm_medium=email&utm_campaign=abandoned_checkout_stage_${templateId}`;
+    if (checkoutUrl.includes('?')) {
+      if (!checkoutUrl.includes('utm_source')) {
+        checkoutUrl += `&${utmParam}`;
+      }
+    } else {
+      checkoutUrl += `?${utmParam}`;
+    }
     const currency = checkout.currencySymbol || '£';
     const totalPrice = `${currency}${parseFloat(checkout.totalPrice || 0).toFixed(2)}`;
     const cartItemsHtml = this.generateCartItemsHtml(checkout.items, currency);
@@ -328,7 +348,7 @@ class EmailService {
       firstName: 'Dr. Marc',
       fullName: 'Dr. Marc Mortiboys',
       email: targetEmail,
-      abandonedCheckoutUrl: 'https://shop.thedentalshaman.com/checkouts/test-sample-recovery',
+      abandonedCheckoutUrl: 'https://shop.thedentalshaman.com/cart/52370612617545:1',
       currencySymbol: '£',
       totalPrice: '122.58',
       items: [

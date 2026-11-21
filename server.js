@@ -30,8 +30,8 @@ app.use((req, res, next) => {
 
 // Authentication Middleware
 const requireAuth = (req, res, next) => {
-  // Allow open access to auth endpoints and public static files
-  if (req.path.startsWith('/api/auth/')) {
+  // Allow open access to auth endpoints, webhooks, and public static files
+  if (req.path.startsWith('/api/auth/') || req.path.startsWith('/api/webhooks/')) {
     return next();
   }
 
@@ -53,9 +53,9 @@ const requireAuth = (req, res, next) => {
   next();
 };
 
-// Protect all /api routes except /api/auth
+// Protect all /api routes except /api/auth and /api/webhooks
 app.use('/api', (req, res, next) => {
-  if (req.path.startsWith('/auth/')) {
+  if (req.path.startsWith('/auth/') || req.path.startsWith('/webhooks/')) {
     return next();
   }
   return requireAuth(req, res, next);
@@ -266,6 +266,137 @@ app.get('/api/checkouts', async (req, res) => {
     res.json({ checkouts: enriched });
   } catch (error) {
     res.status(500).json({ error: error.message });
+  }
+});
+
+// ========================================================
+// SHOPIFY WEBHOOKS & TEST CHECKOUT FLOW
+// ========================================================
+
+// Shopify Webhook: Checkouts Create / Update
+app.post('/api/webhooks/checkouts', async (req, res) => {
+  try {
+    const raw = req.body;
+    if (!raw) return res.status(200).json({ received: false });
+
+    console.log(`[Shopify Webhook] Checkout event: ID ${raw.id}, email: ${raw.email || 'none'}, completed: ${Boolean(raw.completed_at)}`);
+    const checkout = shopifyClient.parseRawCheckout(raw);
+
+    if (checkout.isCompleted) {
+      db.stopCustomerSequence(checkout.id);
+      return res.status(200).json({ received: true, action: 'sequence_stopped_completed' });
+    }
+
+    if (!checkout.email || db.isSuppressed(checkout.email)) {
+      return res.status(200).json({ received: true, action: 'skipped_no_email_or_suppressed' });
+    }
+
+    const settings = db.getSettings();
+    if (settings.automationEnabled) {
+      const outcome = await automationEngine.handleNewAbandonedCheckout(checkout);
+      return res.status(200).json({ received: true, action: 'enrolled_in_sequence', outcome });
+    }
+
+    res.status(200).json({ received: true, action: 'recorded_automation_paused' });
+  } catch (err) {
+    console.error('[Shopify Webhook checkouts] Error:', err.message);
+    res.status(200).json({ received: false, error: err.message });
+  }
+});
+
+// Shopify Webhook: Orders Create (Conversions)
+app.post('/api/webhooks/orders', (req, res) => {
+  try {
+    const order = req.body;
+    if (!order) return res.status(200).json({ received: false });
+
+    console.log(`[Shopify Webhook] Order placed: ${order.name || order.id} by ${order.email}`);
+    
+    const checkoutId = order.checkout_id;
+    const email = order.email;
+
+    let stoppedCount = 0;
+    if (checkoutId) {
+      if (db.getCustomerSequence(checkoutId)?.active) {
+        db.stopCustomerSequence(checkoutId);
+        stoppedCount++;
+      }
+    }
+    if (email) {
+      const sequences = db.getAllCustomerSequences();
+      for (const [id, seq] of Object.entries(sequences)) {
+        if (seq.email && seq.email.toLowerCase() === email.toLowerCase() && seq.active) {
+          db.stopCustomerSequence(id);
+          stoppedCount++;
+        }
+      }
+    }
+
+    res.status(200).json({ received: true, action: 'order_processed', stoppedCount });
+  } catch (err) {
+    console.error('[Shopify Webhook orders] Error:', err.message);
+    res.status(200).json({ received: false, error: err.message });
+  }
+});
+
+// Test Checkout Flow: creates a realistic test abandoned checkout with the real product restart link & triggers Stage 1
+app.post('/api/checkouts/test-checkout', async (req, res) => {
+  try {
+    const targetEmail = req.body.email || 'devnayem30@gmail.com';
+    const testCheckoutId = `chk_test_${Date.now()}`;
+    const restartCartUrl = 'https://shop.thedentalshaman.com/cart/52370612617545:1';
+
+    const testCheckout = {
+      id: testCheckoutId,
+      email: targetEmail,
+      firstName: 'Dr. Marc',
+      lastName: 'Tester',
+      fullName: 'Dr. Marc Tester',
+      totalPrice: '7.77',
+      subtotalPrice: '7.77',
+      currency: 'GBP',
+      currencySymbol: '£',
+      createdAt: new Date().toISOString(),
+      ageHours: 0,
+      abandonedCheckoutUrl: restartCartUrl,
+      isCompleted: false,
+      items: [
+        {
+          id: 52370612617545,
+          variantId: 52370612617545,
+          title: '10 Natural Mouthwash Recipes',
+          variantTitle: 'Default Title',
+          quantity: 1,
+          price: '7.77',
+          image: 'https://cdn.shopify.com/s/files/1/0946/8238/2665/files/Screenshot_2026-01-27_120348_b0a9652d-b9d2-4921-a3fb-41fca50682fb.png?v=1794600987'
+        }
+      ]
+    };
+
+    // Auto-enroll in sequence
+    db.startCustomerSequence(testCheckoutId, targetEmail);
+
+    // Dispatch Stage 1
+    const rendered = emailService.renderTemplate(1, testCheckout);
+    const sendResult = await emailService.sendEmail({
+      to: targetEmail,
+      subject: `[Test Checkout Flow] ${rendered.subject}`,
+      html: rendered.html,
+      checkoutId: testCheckoutId,
+      templateId: 1,
+      mode: 'sequence',
+      customerName: testCheckout.fullName
+    });
+
+    res.json({
+      success: true,
+      message: `Test abandoned checkout created and Stage 1 recovery email dispatched to ${targetEmail}!`,
+      checkout: testCheckout,
+      sendResult
+    });
+  } catch (error) {
+    console.error('Test checkout flow error:', error);
+    res.status(500).json({ success: false, error: error.message });
   }
 });
 
