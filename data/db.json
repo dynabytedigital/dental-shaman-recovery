@@ -73,6 +73,19 @@
   },
   "emailLogs": [
     {
+      "id": "log_1795298549302_dupqe",
+      "sentAt": "2026-11-21T22:02:29.302Z",
+      "checkoutId": 49054083383625,
+      "customerEmail": "sabbirhossain404260@gmail.com",
+      "customerName": "Valued Customer",
+      "templateId": 1,
+      "templateName": "Stage 1: Cart Saved Check-in",
+      "subject": "Did something go wrong with your order, Valued Customer?",
+      "status": "sent",
+      "mode": "sequence",
+      "messageId": "01a20021-ddf2-7c96-a1c4-f693c07481dc"
+    },
+    {
       "id": "log_1795298543152_olywg",
       "sentAt": "2026-11-21T22:02:23.152Z",
       "checkoutId": 49056828031305,
