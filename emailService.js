@@ -6,6 +6,8 @@ const db = require('./database');
 const shopifyClient = require('./shopifyClient');
 const trackingEngine = require('./trackingEngine');
 
+const automaticSends = new Set();
+
 class EmailService {
   constructor() {
     this.templatesDir = path.join(__dirname, 'templates');
@@ -248,7 +250,15 @@ class EmailService {
       throw new Error(`Email ${to} is suppressed / opted-out.`);
     }
 
-    const dispatchId = 'log_' + Date.now() + '_' + Math.random().toString(36).substring(2, 7);
+    const automaticKey = ['auto', 'sequence'].includes(mode)
+      ? `recovery/${checkoutId}/${templateId}` : null;
+    if (automaticKey && (automaticSends.has(automaticKey) || db.hasSentTemplate(checkoutId, templateId))) {
+      throw new Error('This checkout stage is already sent or in progress.');
+    }
+    if (automaticKey) automaticSends.add(automaticKey);
+    const dispatchId = automaticKey
+      ? `log_recovery_${checkoutId}_${templateId}`
+      : 'log_' + Date.now() + '_' + Math.random().toString(36).substring(2, 7);
 
     try {
       let messageId = null;
@@ -263,10 +273,12 @@ class EmailService {
       const emailHtmlToSend = oneOffTest ? html : trackingEngine.injectOpenTrackingPixel(trackedHtml, dispatchId);
 
       const resendApiKey = settings.apiKey || process.env.RESEND_API_KEY;
-      const isResendExplicit = settings.emailService === 'resend';
+      const useResend = settings.emailService === 'resend' ||
+        (process.env.RENDER === 'true' && settings.emailService !== 'sendgrid');
       const isSendgridExplicit = settings.emailService === 'sendgrid';
 
-      if (isResendExplicit && resendApiKey) {
+      if (useResend) {
+        if (!resendApiKey?.trim()) throw new Error('Resend API key is required.');
         const res = await axios.post(
           'https://api.resend.com/emails',
           {
@@ -279,6 +291,7 @@ class EmailService {
           {
             headers: {
               Authorization: `Bearer ${resendApiKey.trim()}`,
+              ...(automaticKey ? { 'Idempotency-Key': automaticKey } : {}),
               'Content-Type': 'application/json'
             },
             timeout: 10000
@@ -392,6 +405,8 @@ class EmailService {
         error: friendlyErrMsg
       });
       throw new Error(friendlyErrMsg);
+    } finally {
+      if (automaticKey) automaticSends.delete(automaticKey);
     }
   }
 
