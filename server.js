@@ -415,7 +415,10 @@ app.post('/api/webhooks/orders', (req, res) => {
 // Test Checkout Flow: creates a realistic test abandoned checkout with the real product restart link & triggers Stage 1
 app.post('/api/checkouts/test-checkout', async (req, res) => {
   try {
-    const targetEmail = req.body.email || 'devnayem30@gmail.com';
+    const targetEmail = typeof req.body.email === 'string' ? req.body.email.trim() : '';
+    if (!targetEmail) {
+      return res.status(400).json({ success: false, error: 'Enter the configured test email address.' });
+    }
     const testCheckoutId = `chk_test_${Date.now()}`;
     const restartCartUrl = 'https://shop.thedentalshaman.com/cart/52370612617545:1';
 
@@ -446,9 +449,6 @@ app.post('/api/checkouts/test-checkout', async (req, res) => {
       ]
     };
 
-    // Auto-enroll in sequence
-    db.startCustomerSequence(testCheckoutId, targetEmail);
-
     // Dispatch Stage 1
     const rendered = emailService.renderTemplate(1, testCheckout);
     const sendResult = await emailService.sendEmail({
@@ -457,13 +457,13 @@ app.post('/api/checkouts/test-checkout', async (req, res) => {
       html: rendered.html,
       checkoutId: testCheckoutId,
       templateId: 1,
-      mode: 'sequence',
+      mode: 'test',
       customerName: testCheckout.fullName
     });
 
     res.json({
       success: true,
-      message: `Test abandoned checkout created and Stage 1 recovery email dispatched to ${targetEmail}!`,
+      message: `Test checkout simulated and Stage 1 recovery email dispatched to ${targetEmail}!`,
       checkout: testCheckout,
       sendResult
     });
