@@ -1391,6 +1391,13 @@
       "startedAt": "2026-11-21T21:01:21.056Z",
       "resumedAt": "2026-11-21T21:01:21.056Z",
       "deactivatedReason": "historical_reset"
+    },
+    "chk_test_1797333532782": {
+      "checkoutId": "chk_test_1797333532782",
+      "email": "marketingbd2021@gmail.com",
+      "active": true,
+      "startedAt": "2026-12-15T11:18:52.782Z",
+      "resumedAt": "2026-12-15T11:18:52.782Z"
     }
   },
   "suppressions": [],
