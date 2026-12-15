@@ -269,6 +269,10 @@ class Database {
         pass: process.env.SMTP_PASS || 'fyrteoildyxulyeh'
       };
     }
+    const resumeAt = Date.parse(process.env.RECOVERY_RESUME_AFTER || '');
+    if (!Number.isFinite(resumeAt) || Date.now() < resumeAt) {
+      return { ...this.data.settings, automationEnabled: false };
+    }
     return this.data.settings;
   }
 

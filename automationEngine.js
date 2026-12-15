@@ -228,9 +228,9 @@ class AutomationEngine {
     }
   }
 
-  async runScan() {
+  async runScan({ dryRun = false } = {}) {
     const settings = db.getSettings();
-    if (!settings.automationEnabled) {
+    if (!dryRun && !settings.automationEnabled) {
       this.lastRunStats = {
         timestamp: new Date().toISOString(),
         status: 'skipped',
@@ -245,6 +245,8 @@ class AutomationEngine {
     let sentCount = 0;
     let skippedCount = 0;
     const actions = [];
+    const reasons = {};
+    const count = (reason) => { reasons[reason] = (reasons[reason] || 0) + 1; };
 
     try {
       const checkouts = await shopifyClient.getAbandonedCheckouts({ limit: 100 });
@@ -258,13 +260,15 @@ class AutomationEngine {
 
       for (const checkout of checkouts) {
         if (checkout.isCompleted) {
-          if (db.getCustomerSequence(checkout.id)?.active) {
+          count("completed");
+          if (!dryRun && db.getCustomerSequence(checkout.id)?.active) {
             db.stopCustomerSequence(checkout.id);
           }
           continue;
         }
 
         if (!checkout.email || db.isSuppressed(checkout.email)) {
+          count(checkout.email ? "suppressed" : "missingEmail");
           skippedCount++;
           continue;
         }
@@ -275,13 +279,13 @@ class AutomationEngine {
         // AND created after the automation activation timestamp (with 15 min grace) are eligible.
         const createdAtTime = new Date(checkout.createdAt || checkout.created_at || 0).getTime();
         if (createdAtTime < cutoffMs || (checkout.ageHours !== undefined && checkout.ageHours > 2)) {
-          // Historical cart - skip auto-enrollment and auto-sending
+          count("outsideEnrollmentWindow");
           skippedCount++;
           continue;
         }
 
         // Auto-enroll new future open checkouts into multi-stage sequence
-        if (!db.getCustomerSequence(checkout.id)) {
+        if (!dryRun && !db.getCustomerSequence(checkout.id)) {
           db.startCustomerSequence(checkout.id, checkout.email);
           console.log(`[Automation Engine] Auto-enrolled future checkout ${checkout.id} (${checkout.email}) into recovery sequence.`);
         }
@@ -290,6 +294,7 @@ class AutomationEngine {
         if (lastSent && lastSent.sentAt) {
           const hoursSinceLastSend = (now.getTime() - new Date(lastSent.sentAt).getTime()) / (1000 * 60 * 60);
           if (hoursSinceLastSend < minCooldownHours) {
+            count("cooldown");
             continue;
           }
         }
@@ -300,12 +305,17 @@ class AutomationEngine {
         });
 
         if (!matchingTemplate) {
+          count("noMatchingEnabledTemplate");
           continue;
         }
 
         if (db.hasSentTemplate(checkout.id, matchingTemplate.id)) {
+          count("alreadySent");
           continue;
         }
+
+        count("eligible");
+        if (dryRun) continue;
 
         try {
           console.log(`[Automation Engine] Sending Template ${matchingTemplate.id} to ${checkout.email}`);
@@ -341,6 +351,15 @@ class AutomationEngine {
         }
       }
 
+      if (dryRun) {
+        return {
+          status: 'completed',
+          automationEnabled: settings.automationEnabled,
+          scannedCount,
+          reasons
+        };
+      }
+
       this.lastRunStats = {
         timestamp: new Date().toISOString(),
         durationMs: Date.now() - startTime,
@@ -354,6 +373,7 @@ class AutomationEngine {
       console.log(`[Automation Engine] Scan completed. Scanned: ${scannedCount}, Sent: ${sentCount}`);
       return this.lastRunStats;
     } catch (err) {
+      if (dryRun) throw err;
       console.error('[Automation Engine] Fatal error during scan:', err);
       this.lastRunStats = {
         timestamp: new Date().toISOString(),

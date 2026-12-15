@@ -914,6 +914,12 @@ app.get('/api/tracking/stats', (req, res) => {
   }
 
   const settings = db.getSettings();
+  if (!settings.automationEnabled) {
+    automationEngine.runScan({ dryRun: true })
+      .then(result => console.log('[Recovery dry run]', JSON.stringify(result)))
+      .catch(() => console.warn('[Recovery dry run] Could not evaluate checkouts.'));
+  }
+
   if (settings.automationEnabled) {
     console.log('[Server Startup] Background Automation Engine is ENABLED. Launching engine...');
     automationEngine.start();
@@ -928,6 +934,5 @@ app.listen(PORT, () => {
   console.log(`The Dental Shaman - Abandoned Cart App`);
   console.log(`Server running on http://localhost:${PORT}`);
   console.log(`Connected to: shop.thedentalshaman.com (myjrue-ku.myshopify.com)`);
-  console.log(`Master Access Code configured: ${db.data.masterAccessCode}`);
   console.log(`====================================================`);
 });

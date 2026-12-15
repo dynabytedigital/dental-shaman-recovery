@@ -216,6 +216,24 @@ class EmailService {
   }
 
   async sendEmail({ to, subject, html, checkoutId, templateId, mode = 'manual', customerName = '' }) {
+    if (mode === 'test') {
+      const testRecipient = process.env.RECOVERY_TEST_RECIPIENT?.trim().toLowerCase();
+      if (!testRecipient || to?.trim().toLowerCase() !== testRecipient) {
+        throw new Error('Recovery tests require the configured internal recipient.');
+      }
+    } else {
+      const resumeAt = Date.parse(process.env.RECOVERY_RESUME_AFTER || '');
+      if (!Number.isFinite(resumeAt) || Date.now() < resumeAt) {
+        throw new Error('Customer recovery emails are paused.');
+      }
+
+      const checkout = await require('./shopifyClient').getCheckoutById(checkoutId);
+      const createdAt = Date.parse(checkout?.createdAt || '');
+      if (!Number.isFinite(createdAt) || createdAt < resumeAt || checkout.isCompleted) {
+        throw new Error('Checkout is outside the recovery window or is complete.');
+      }
+    }
+
     const settings = db.getSettings();
     const fromName = settings.senderName || 'The Dental Shaman';
     const fromEmail = settings.senderEmail || 'shop@thedentalshaman.com';
@@ -402,7 +420,7 @@ class EmailService {
       html: rendered.html,
       checkoutId: 'test_checkout_' + Date.now(),
       templateId: targetTemplateId,
-      mode: 'manual',
+      mode: 'test',
       customerName: 'Test Recipient'
     });
   }
