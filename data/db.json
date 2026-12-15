@@ -1391,6 +1391,13 @@
       "startedAt": "2026-11-21T21:01:21.056Z",
       "resumedAt": "2026-11-21T21:01:21.056Z",
       "deactivatedReason": "historical_reset"
+    },
+    "chk_test_1797334403469": {
+      "checkoutId": "chk_test_1797334403469",
+      "email": "amedfoysal709@gmail.com",
+      "active": true,
+      "startedAt": "2026-12-15T11:33:23.469Z",
+      "resumedAt": "2026-12-15T11:33:23.469Z"
     }
   },
   "suppressions": [],
