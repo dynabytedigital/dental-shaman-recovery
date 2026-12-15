@@ -1639,7 +1639,7 @@ async function toggleAutomation() {
 }
 
 async function triggerTestCheckoutFlow() {
-  const email = prompt('Enter recipient email for the test abandoned checkout flow:', 'devnayem30@gmail.com');
+  const email = prompt('Enter the recipient email for one Stage 1 test:');
   if (!email) return;
 
   const btn = document.getElementById('btnTestCheckoutFlow');

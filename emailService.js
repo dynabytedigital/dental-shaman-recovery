@@ -216,12 +216,13 @@ class EmailService {
   }
 
   async sendEmail({ to, subject, html, checkoutId, templateId, mode = 'manual', customerName = '' }) {
+    const oneOffTest = mode === 'checkout-test';
     if (mode === 'test') {
       const testRecipient = process.env.RECOVERY_TEST_RECIPIENT?.trim().toLowerCase();
       if (!testRecipient || to?.trim().toLowerCase() !== testRecipient) {
         throw new Error('Recovery tests require the configured internal recipient.');
       }
-    } else {
+    } else if (!oneOffTest) {
       const resumeAt = Date.parse(process.env.RECOVERY_RESUME_AFTER || '');
       if (!Number.isFinite(resumeAt) || Date.now() < resumeAt) {
         throw new Error('Customer recovery emails are paused.');
@@ -247,9 +248,11 @@ class EmailService {
       throw new Error(`Email ${to} is suppressed / opted-out.`);
     }
 
+    const dispatchId = 'log_' + Date.now() + '_' + Math.random().toString(36).substring(2, 7);
+
     try {
       let messageId = null;
-      const dispatchId = 'log_' + Date.now() + '_' + Math.random().toString(36).substring(2, 7);
+
 
       // Determine discount code for stage (Stages 3, 4, 5 include Marc11)
       const stageNum = Number(templateId) || 1;
@@ -257,7 +260,7 @@ class EmailService {
 
       // Wrap email HTML with click attribution redirect gateways and inject open tracking pixel
       const trackedHtml = trackingEngine.wrapEmailHtmlWithTracking(html, dispatchId, stageDiscount);
-      const emailHtmlToSend = trackingEngine.injectOpenTrackingPixel(trackedHtml, dispatchId);
+      const emailHtmlToSend = oneOffTest ? html : trackingEngine.injectOpenTrackingPixel(trackedHtml, dispatchId);
 
       const resendApiKey = settings.apiKey || process.env.RESEND_API_KEY;
       const isResendExplicit = settings.emailService === 'resend';
@@ -343,6 +346,8 @@ class EmailService {
         }
       }
 
+      if (oneOffTest) return { success: true };
+
       // Log success with telemetry markers
       const logEntry = db.addLog({
         id: dispatchId,
@@ -370,6 +375,8 @@ class EmailService {
       } else if (error.code === 'ETIMEDOUT' || error.message.includes('timeout') || error.message.includes('Connection timeout')) {
         friendlyErrMsg = 'Render Free Tier blocks raw SMTP ports 465 & 587. Please switch to Resend API in Settings for instant sub-second delivery, or upgrade Render service to Starter ($7/mo) to unblock ports.';
       }
+
+      if (oneOffTest) throw new Error(friendlyErrMsg);
 
       console.error(`Failed to send email to ${to}:`, friendlyErrMsg);
       db.addLog({
