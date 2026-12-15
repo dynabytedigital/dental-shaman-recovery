@@ -29,7 +29,7 @@
         "name": "Stage 1: Cart Saved Check-in (24h Reserved)",
         "minAgeHours": 1,
         "maxAgeHours": 23,
-        "enabled": true,
+        "enabled": false,
         "subject": "{{first_name}}, did something go wrong with your order?",
         "file": "template1.html"
       },
@@ -38,7 +38,7 @@
         "name": "Stage 2: Biological Dentistry & Clinical Guidance",
         "minAgeHours": 24,
         "maxAgeHours": 47,
-        "enabled": true,
+        "enabled": false,
         "subject": "{{first_name}}, a quick clinical note from Dr Marc regarding your cart",
         "file": "template2.html"
       },
@@ -47,7 +47,7 @@
         "name": "Stage 3: Holistic Welcome Courtesy (11% Off Marc11)",
         "minAgeHours": 48,
         "maxAgeHours": 71,
-        "enabled": true,
+        "enabled": false,
         "subject": "{{first_name}}, a personal note from Dr Marc • 11% off your cart",
         "file": "template3.html"
       },
@@ -56,7 +56,7 @@
         "name": "Stage 4: Patient Questions Answered & Clinical Q&A",
         "minAgeHours": 72,
         "maxAgeHours": 119,
-        "enabled": true,
+        "enabled": false,
         "subject": "{{first_name}}, common questions about your cart items (and 11% off)",
         "file": "template4.html"
       },
@@ -65,7 +65,7 @@
         "name": "Stage 5: Final Call & Courtesy Cart Expiration",
         "minAgeHours": 120,
         "maxAgeHours": 336,
-        "enabled": true,
+        "enabled": false,
         "subject": "{{first_name}}, last chance: your cart and 11% discount expire today",
         "file": "template5.html"
       }
