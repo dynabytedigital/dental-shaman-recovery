@@ -10,7 +10,7 @@
   ],
   "sessions": {},
   "settings": {
-    "automationEnabled": true,
+    "automationEnabled": false,
     "scanIntervalMinutes": 15,
     "minCooldownHours": 18,
     "senderName": "Dr. Marc Mortiboys | The Dental Shaman",
